@@ -28,7 +28,8 @@
     max-width: 100%;
     border-radius: 140px;
   }
-  button {
+  button, .tombol {
+    display: inline-block;
     background: #2f5239;
     color: white;
     font-family: "Lora", serif;
@@ -38,6 +39,11 @@
     border-radius: 30px;
     cursor: pointer;
     margin-top: 20px;
+    text-decoration: none;
+  }
+  #hitung {
+    color: #2f5239;
+    font-size: 22px;
   }
   #pembuka {
     padding-top: 80px;
@@ -63,6 +69,9 @@
   <img src="foto.jpg.jpg" alt="Foto Aurel dan Fauzan">
   <p>Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari bahagia kami.</p>
 
+  <h2>Menuju Hari Bahagia</h2>
+  <p id="hitung"></p>
+
   <h2>Akad Nikah</h2>
   <p>Sabtu, 13 Maret 2027, 15:00 WIB</p>
   <p>Temu Space dan Pakuhaji Highland Eco Resort, Ngamprah, Kabupaten Bandung Barat, Jawa Barat 40552</p>
@@ -70,6 +79,8 @@
   <h2>Resepsi</h2>
   <p>Sabtu, 13 Maret 2027, 18:00 WIB</p>
   <p>Temu Space dan Pakuhaji Highland Eco Resort, Ngamprah, Kabupaten Bandung Barat, Jawa Barat 40552</p>
+
+  <a class="tombol" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Pakuhaji+Highland+Eco+Resort+Ngamprah">Buka Google Maps</a>
 </div>
 
 <script>
@@ -85,4 +96,23 @@
     document.getElementById("isi").style.display = "block";
     window.scrollTo(0, 0);
   }
+
+  // Hitung mundur ke waktu akad
+  const acara = new Date("2027-03-13T15:00:00+07:00");
+
+  function hitungMundur() {
+    const sisa = Math.floor((acara - new Date()) / 1000);
+    let teks = "Hari bahagia telah tiba!";
+    if (sisa > 0) {
+      const hari = Math.floor(sisa / 86400);
+      const jam = Math.floor(sisa % 86400 / 3600);
+      const menit = Math.floor(sisa % 3600 / 60);
+      const detik = sisa % 60;
+      teks = `${hari} hari ${jam} jam ${menit} menit ${detik} detik`;
+    }
+    document.getElementById("hitung").textContent = teks;
+  }
+
+  hitungMundur();
+  setInterval(hitungMundur, 1000);
 </script>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 6: lagu mengulang -->
+<!-- versi 7: profil mempelai -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -170,6 +170,23 @@
   .kartu-acara p { margin: 0; }
   .kartu-acara .jam { font-size: 24px; color: var(--hijau); }
 
+  /* PROFIL MEMPELAI */
+  .nama-lengkap {
+    color: var(--hijau);
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(32px, 9vw, 44px);
+    line-height: 1.25;
+    margin: 0 0 10px;
+  }
+  .mempelai p { margin: 0 0 4px; }
+  .dan {
+    color: var(--emas);
+    font-family: "Great Vibes", cursive;
+    font-size: 48px;
+    line-height: 1;
+    margin: 28px 0;
+  }
+
   /* UCAPAN */
   input, select, textarea {
     display: block;
@@ -310,6 +327,21 @@
       <div id="lagu"></div>
       <img class="foto" src="foto-ringan.jpg" alt="Foto Aurel dan Fauzan">
       <p>Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari bahagia kami.</p>
+    </div>
+  </div>
+
+  <!-- PROFIL MEMPELAI -->
+  <div class="bagian muncul">
+    <div class="mempelai">
+      <p class="nama-lengkap">Aurellien Dheazahra Sandra, S.Psi.</p>
+      <p>Anak pertama dari empat bersaudara</p>
+      <p>Putri dari Bapak Welex Sandra<br>dan Ibu Yenny Anggraeni</p>
+    </div>
+    <p class="dan">&amp;</p>
+    <div class="mempelai">
+      <p class="nama-lengkap">Moch Fauzan Tri Maulana</p>
+      <p>Anak ketiga dari tiga bersaudara</p>
+      <p>Putra dari Alm. Bapak Moch Rachmat<br>dan Ibu Ai Rachmat</p>
     </div>
   </div>
 

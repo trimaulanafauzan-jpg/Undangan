@@ -442,7 +442,7 @@
       // Coba langsung putar. Kalau ditolak HP, tamu menekan play di kartu
       kontrol.addListener("ready", function () { kontrol.play(); });
       kontrol.addListener("playback_update", function (e) {
-        if (laguHabis(e.data)) {
+        if (false) {
           ulangLagu();
           return;
         }

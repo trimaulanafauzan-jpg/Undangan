@@ -1,0 +1,88 @@
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undangan Aurel & Fauzan</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    background: #f6f3ea;
+    color: #3d4a3a;
+    font-family: "Lora", serif;
+    text-align: center;
+    padding: 60px 20px;
+    line-height: 1.7;
+  }
+  h1 {
+    color: #2f5239;
+    font-family: "Great Vibes", cursive;
+    font-size: 60px;
+    font-weight: normal;
+    line-height: 1.2;
+  }
+  h2 {
+    color: #a07c3b;
+    margin-top: 50px;
+  }
+  img {
+    width: 280px;
+    max-width: 100%;
+    border-radius: 140px;
+  }
+  button {
+    background: #2f5239;
+    color: white;
+    font-family: "Lora", serif;
+    font-size: 16px;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 20px;
+  }
+  #pembuka {
+    padding-top: 80px;
+  }
+  #isi {
+    display: none;
+  }
+</style>
+
+<!-- HALAMAN PEMBUKA -->
+<div id="pembuka">
+  <p>Undangan Pernikahan</p>
+  <h1>Aurel & Fauzan</h1>
+  <p>Kepada Yth.</p>
+  <h2 id="tamu" style="margin-top: 0">Tamu Undangan</h2>
+  <button onclick="bukaUndangan()">Buka Undangan</button>
+</div>
+
+<!-- ISI UNDANGAN -->
+<div id="isi">
+  <p>Undangan Pernikahan</p>
+  <h1>Aurel & Fauzan</h1>
+  <img src="foto.jpg.jpg" alt="Foto Aurel dan Fauzan">
+  <p>Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari bahagia kami.</p>
+
+  <h2>Akad Nikah</h2>
+  <p>Sabtu, 13 Maret 2027, 15:00 WIB</p>
+  <p>Temu Space dan Pakuhaji Highland Eco Resort, Ngamprah, Kabupaten Bandung Barat, Jawa Barat 40552</p>
+
+  <h2>Resepsi</h2>
+  <p>Sabtu, 13 Maret 2027, 18:00 WIB</p>
+  <p>Temu Space dan Pakuhaji Highland Eco Resort, Ngamprah, Kabupaten Bandung Barat, Jawa Barat 40552</p>
+</div>
+
+<script>
+  // Ambil nama tamu dari link
+  const nama = new URLSearchParams(location.search).get("to");
+  if (nama) {
+    document.getElementById("tamu").textContent = nama;
+  }
+
+  // Dijalankan saat tombol diklik
+  function bukaUndangan() {
+    document.getElementById("pembuka").style.display = "none";
+    document.getElementById("isi").style.display = "block";
+    window.scrollTo(0, 0);
+  }
+</script>

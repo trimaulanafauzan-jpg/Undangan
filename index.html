@@ -1,118 +1,536 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Undangan Aurel & Fauzan</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
+  /* WARNA: ganti di sini, seluruh undangan ikut berubah */
+  :root {
+    --hijau: #5a6332;
+    --hijau-muda: #a5ad7c;
+    --daun-gelap: #8c9560;
+    --krem: #f6f3ea;
+    --emas: #8f6c2f;
+    --teks: #45452f;
+  }
+
+  * { box-sizing: border-box; }
   body {
-    background: #f6f3ea;
-    color: #3d4a3a;
-    font-family: "Lora", serif;
-    text-align: center;
-    padding: 60px 20px;
-    line-height: 1.7;
-  }
-  h1 {
-    color: #2f5239;
-    font-family: "Great Vibes", cursive;
-    font-size: 60px;
-    font-weight: normal;
-    line-height: 1.2;
-  }
-  h2 {
-    color: #a07c3b;
-    margin-top: 50px;
-  }
-  img {
-    width: 280px;
-    max-width: 100%;
-    border-radius: 140px;
-  }
-  button, .tombol {
-    display: inline-block;
-    background: #2f5239;
-    color: white;
+    margin: 0;
+    background: var(--krem);
+    color: var(--teks);
     font-family: "Lora", serif;
     font-size: 16px;
-    padding: 14px 30px;
+    text-align: center;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  h1 {
+    color: var(--hijau);
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(54px, 15vw, 84px);
+    font-weight: normal;
+    line-height: 1.15;
+    margin: 12px 0;
+  }
+  h2 {
+    color: var(--hijau);
+    font-family: "Great Vibes", cursive;
+    font-size: 42px;
+    font-weight: normal;
+    line-height: 1.2;
+    margin: 0 0 20px;
+  }
+  h3 {
+    color: var(--emas);
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+  p { margin: 0 0 12px; }
+
+  /* TOMBOL */
+  button, .tombol {
+    display: inline-block;
+    background: var(--hijau);
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    padding: 14px 32px;
     border: none;
     border-radius: 30px;
     cursor: pointer;
-    margin-top: 20px;
+    margin-top: 12px;
     text-decoration: none;
+    transition: transform 0.2s, opacity 0.2s;
   }
-  #hitung {
-    color: #2f5239;
-    font-size: 22px;
+  button:hover, .tombol:hover { transform: translateY(-2px); }
+  button:disabled { opacity: 0.6; }
+
+  /* HIASAN DAUN */
+  .daun {
+    position: absolute;
+    width: 130px;
+    height: 300px;
+    color: var(--hijau-muda);
+    pointer-events: none;
   }
+  .kiri-atas   { top: -70px; left: -10px; transform: rotate(140deg); }
+  .kanan-atas  { top: -70px; right: -10px; transform: rotate(-140deg); }
+  .kiri-bawah  { bottom: -70px; left: -10px; transform: rotate(40deg); }
+  .kanan-bawah { bottom: -70px; right: -10px; transform: rotate(-40deg); }
+
+  /* HALAMAN PEMBUKA */
   #pembuka {
-    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 150px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--hijau);
+    color: var(--krem);
+    transition: opacity 0.7s;
   }
-  #isi {
+  #pembuka.tutup { position: fixed; inset: 0; z-index: 20; opacity: 0; }
+  #pembuka h1 { color: white; }
+  #pembuka .daun { color: var(--daun-gelap); }
+  #pembuka button { background: var(--krem); color: var(--hijau); }
+  #tamu {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  /* ISI UNDANGAN */
+  #isi { display: none; }
+  .bagian {
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 50px 24px;
+  }
+  #sampul {
+    max-width: none;
+    overflow: hidden;
+    padding: 90px 24px 40px;
+  }
+  .foto {
+    display: block;
+    width: 290px;
+    max-width: 80%;
+    margin: 28px auto;
+    border-radius: 145px;
+    border: 6px solid white;
+    outline: 1px solid var(--hijau-muda);
+  }
+
+  /* HITUNG MUNDUR */
+  #hitung {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  .kotak {
+    flex: 1;
+    max-width: 90px;
+    padding: 14px 4px;
+    background: var(--hijau);
+    color: white;
+    border-radius: 14px;
+    font-size: 14px;
+  }
+  .kotak b {
+    display: block;
+    font-size: 28px;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* KARTU ACARA */
+  .acara {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin-bottom: 36px;
+  }
+  .kartu-acara {
+    background: white;
+    border-radius: 18px;
+    padding: 30px 20px;
+  }
+  .kartu-acara p { margin: 0; }
+  .kartu-acara .jam { font-size: 24px; color: var(--hijau); }
+
+  /* UCAPAN */
+  input, select, textarea {
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    margin: 12px auto;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--teks);
+    background: white;
+    border: 1px solid #cfc7b0;
+    border-radius: 12px;
+  }
+  #status { min-height: 28px; margin-top: 12px; }
+  #daftarUcapan {
+    max-width: 440px;
+    max-height: 420px;
+    overflow-y: auto;
+    margin: 12px auto 0;
+  }
+  .kartu {
+    background: white;
+    text-align: left;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+  }
+  .kartu b { color: var(--hijau); }
+  .kartu p { margin: 4px 0 0; }
+
+  /* LAGU KAMI */
+  #video {
+    position: relative;
+    max-width: 560px;
+    aspect-ratio: 16 / 9;
+    margin: 20px auto 0;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--hijau);
+  }
+  #video iframe { width: 100%; height: 100%; border: 0; display: block; }
+  /* TOMBOL MUSIK */
+  #tombolMusik {
     display: none;
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 10;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    border: 2px solid white;
+    border-radius: 50%;
+    font-size: 22px;
+    line-height: 1;
+  }
+  #tombolMusik.mati { opacity: 0.55; text-decoration: line-through; }
+
+  /* PENUTUP */
+  #penutup {
+    position: relative;
+    overflow: hidden;
+    margin-top: 40px;
+    padding: 90px 24px;
+    background: var(--hijau);
+    color: var(--krem);
+  }
+  #penutup h1 { color: white; }
+  #penutup .daun { color: var(--daun-gelap); }
+  #penutup p { max-width: 460px; margin-left: auto; margin-right: auto; }
+
+  /* ANIMASI: muncul perlahan saat digulir */
+  .muncul {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .muncul.tampil { opacity: 1; transform: none; }
+
+  /* Daun lebih kecil di HP */
+  @media (max-width: 600px) {
+    .daun { width: 95px; height: 220px; }
+    .kiri-atas, .kanan-atas { top: -50px; }
+    .kiri-bawah, .kanan-bawah { bottom: -50px; }
+    #sampul { padding-top: 160px; }
+    #penutup { padding-bottom: 170px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .muncul, #pembuka, button, .tombol { transition: none; }
   }
 </style>
+</head>
+<body>
+
+<!-- GAMBAR DAUN (dipakai berulang kali di bawah) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="daun" viewBox="0 0 130 300">
+    <path d="M65 300 C60 210 70 110 65 40" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    <g fill="currentColor">
+      <path id="helai" d="M0 0 C8 -15 34 -18 54 -4 C38 10 12 12 0 0Z" transform="translate(65 250) rotate(-35)"/>
+      <path d="M0 0 C8 -15 34 -18 54 -4 C38 10 12 12 0 0Z" transform="translate(65 225) scale(-1 1) rotate(-35)"/>
+      <path d="M0 0 C8 -15 34 -18 54 -4 C38 10 12 12 0 0Z" transform="translate(66 190) rotate(-40)"/>
+      <path d="M0 0 C8 -15 34 -18 54 -4 C38 10 12 12 0 0Z" transform="translate(66 165) scale(-1 1) rotate(-40)"/>
+      <path d="M0 0 C8 -15 34 -18 54 -4 C38 10 12 12 0 0Z" transform="translate(67 130) rotate(-46) scale(.88)"/>
+      <path d="M0 0 C8 -15 34 -18 54 -4 C38 10 12 12 0 0Z" transform="translate(67 105) scale(-1 1) rotate(-46) scale(.88)"/>
+      <path d="M0 0 C8 -15 34 -18 54 -4 C38 10 12 12 0 0Z" transform="translate(66 75) rotate(-55) scale(.72)"/>
+      <path d="M0 0 C8 -15 34 -18 54 -4 C38 10 12 12 0 0Z" transform="translate(66 60) scale(-1 1) rotate(-55) scale(.72)"/>
+      <path d="M0 0 C8 -15 34 -18 54 -4 C38 10 12 12 0 0Z" transform="translate(65 42) rotate(-88) scale(.7)"/>
+    </g>
+  </symbol>
+</svg>
 
 <!-- HALAMAN PEMBUKA -->
 <div id="pembuka">
+  <svg class="daun kiri-atas" aria-hidden="true"><use href="#daun"/></svg>
+  <svg class="daun kanan-atas" aria-hidden="true"><use href="#daun"/></svg>
+  <svg class="daun kiri-bawah" aria-hidden="true"><use href="#daun"/></svg>
+  <svg class="daun kanan-bawah" aria-hidden="true"><use href="#daun"/></svg>
   <p>Undangan Pernikahan</p>
   <h1>Aurel & Fauzan</h1>
-  <p>Kepada Yth.</p>
-  <h2 id="tamu" style="margin-top: 0">Tamu Undangan</h2>
+  <p style="margin-top: 28px">Kepada Yth.</p>
+  <p id="tamu">Tamu Undangan</p>
   <button onclick="bukaUndangan()">Buka Undangan</button>
 </div>
 
+<!-- TOMBOL MUSIK (muncul setelah lagu menyala) -->
+<button id="tombolMusik" onclick="gantiMusik()" aria-label="Matikan musik">&#9834;</button>
+
 <!-- ISI UNDANGAN -->
 <div id="isi">
-  <p>Undangan Pernikahan</p>
-  <h1>Aurel & Fauzan</h1>
-  <img src="foto.jpg.jpg" alt="Foto Aurel dan Fauzan">
-  <p>Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari bahagia kami.</p>
 
-  <h2>Menuju Hari Bahagia</h2>
-  <p id="hitung"></p>
+  <div class="bagian" id="sampul">
+    <svg class="daun kiri-atas" aria-hidden="true"><use href="#daun"/></svg>
+    <svg class="daun kanan-atas" aria-hidden="true"><use href="#daun"/></svg>
+    <div class="muncul">
+      <p>Undangan Pernikahan</p>
+      <h1>Aurel & Fauzan</h1>
+      <div id="video"></div>
+      <img class="foto" src="foto.jpg.jpg" alt="Foto Aurel dan Fauzan">
+      <p>Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari bahagia kami.</p>
+    </div>
+  </div>
 
-  <h2>Akad Nikah</h2>
-  <p>Sabtu, 13 Maret 2027, 15:00 WIB</p>
-  <p>Temu Space dan Pakuhaji Highland Eco Resort, Ngamprah, Kabupaten Bandung Barat, Jawa Barat 40552</p>
+  <div class="bagian muncul">
+    <h2>Menuju Hari Bahagia</h2>
+    <div id="hitung"></div>
+  </div>
 
-  <h2>Resepsi</h2>
-  <p>Sabtu, 13 Maret 2027, 18:00 WIB</p>
-  <p>Temu Space dan Pakuhaji Highland Eco Resort, Ngamprah, Kabupaten Bandung Barat, Jawa Barat 40552</p>
+  <div class="bagian muncul">
+    <h2>Waktu & Tempat</h2>
+    <div class="acara">
+      <div class="kartu-acara">
+        <h3>Akad Nikah</h3>
+        <p>Sabtu, 13 Maret 2027</p>
+        <p class="jam">15:00 WIB</p>
+      </div>
+      <div class="kartu-acara">
+        <h3>Resepsi</h3>
+        <p>Sabtu, 13 Maret 2027</p>
+        <p class="jam">18:00 WIB</p>
+      </div>
+    </div>
+    <h3>Lokasi</h3>
+    <p>Temu Space dan Pakuhaji Highland Eco Resort<br>Ngamprah, Kabupaten Bandung Barat, Jawa Barat 40552</p>
+    <a class="tombol" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Pakuhaji+Highland+Eco+Resort+Ngamprah">Buka Google Maps</a>
+  </div>
 
-  <a class="tombol" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Pakuhaji+Highland+Eco+Resort+Ngamprah">Buka Google Maps</a>
+  <div class="bagian muncul">
+    <h2>Ucapan & Doa</h2>
+    <input id="isiNama" maxlength="60" placeholder="Nama Anda" aria-label="Nama Anda">
+    <select id="isiHadir" aria-label="Kehadiran">
+      <option>Hadir</option>
+      <option>Tidak bisa hadir</option>
+    </select>
+    <textarea id="isiUcapan" rows="4" maxlength="500" placeholder="Tulis ucapan dan doa" aria-label="Ucapan dan doa"></textarea>
+    <button id="tombolKirim" onclick="kirimUcapan()">Kirim Ucapan</button>
+    <p id="status" role="status"></p>
+    <div id="daftarUcapan"></div>
+  </div>
+
+  <div id="penutup">
+    <svg class="daun kiri-bawah" aria-hidden="true"><use href="#daun"/></svg>
+    <svg class="daun kanan-bawah" aria-hidden="true"><use href="#daun"/></svg>
+    <div class="muncul">
+      <p>Kehadiran dan doa restu Anda sangat berarti bagi kami.</p>
+      <p>Terima kasih,</p>
+      <h1>Aurel & Fauzan</h1>
+    </div>
+  </div>
 </div>
 
 <script>
+  // Link penghubung ke Google Sheets
+  const linkSheet = "https://script.google.com/macros/s/AKfycbxsZZOwlviCgZvpqwjXalZ23Vain_-m8c-c2Ei3e0bDA5AxWC_7hpxJxUNXC0YtSAaQMw/exec";
+
   // Ambil nama tamu dari link
   const nama = new URLSearchParams(location.search).get("to");
   if (nama) {
     document.getElementById("tamu").textContent = nama;
+    document.getElementById("isiNama").value = nama;
   }
 
   // Dijalankan saat tombol diklik
   function bukaUndangan() {
-    document.getElementById("pembuka").style.display = "none";
+    const pembuka = document.getElementById("pembuka");
+    pembuka.classList.add("tutup");
     document.getElementById("isi").style.display = "block";
     window.scrollTo(0, 0);
+    putarLagu();
+    setTimeout(function () {
+      pembuka.style.display = "none";
+    }, 700);
   }
+
+  // LAGU: untuk mengganti lagu, ganti kode video YouTube di bawah ini
+  const idVideo = "VH8FsN-OI0k";
+  const tombolMusik = document.getElementById("tombolMusik");
+  let pemutar = null;
+  let musikNyala = false;
+
+  // Alat resmi YouTube untuk mengatur video
+  if (location.protocol !== "file:") {
+    const alat = document.createElement("script");
+    alat.src = "https://www.youtube.com/iframe_api";
+    document.head.append(alat);
+  }
+
+  function putarLagu() {
+    const tempat = document.getElementById("video");
+    // Video YouTube hanya bisa diputar di link online
+    if (location.protocol === "file:") {
+      tempat.style.cssText = "aspect-ratio: auto; padding: 24px; color: white";
+      tempat.textContent = "Lagu akan menyala di link online (GitHub), bukan di file laptop.";
+      return;
+    }
+    const bingkai = document.createElement("iframe");
+    bingkai.id = "lagu";
+    bingkai.title = "Rony Parulian - Wals Akhir Zaman";
+    bingkai.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    bingkai.referrerPolicy = "strict-origin-when-cross-origin";
+    bingkai.src = "https://www.youtube.com/embed/" + idVideo
+      + "?autoplay=1&playsinline=1&rel=0&loop=1&playlist=" + idVideo
+      + "&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
+    tempat.replaceChildren(bingkai);
+
+    // Sambungkan tombol musik dengan video
+    if (window.YT && YT.Player) {
+      pemutar = new YT.Player("lagu", {
+        events: {
+          onStateChange: function (e) {
+            if (e.data === 1) {
+              musikNyala = true;
+              tombolMusik.style.display = "block";
+              tombolMusik.classList.remove("mati");
+              tombolMusik.setAttribute("aria-label", "Matikan musik");
+            } else if (e.data === 2) {
+              musikNyala = false;
+              tombolMusik.classList.add("mati");
+              tombolMusik.setAttribute("aria-label", "Nyalakan musik");
+            }
+          }
+        }
+      });
+    }
+  }
+
+  function gantiMusik() {
+    if (!pemutar) return;
+    if (musikNyala) pemutar.pauseVideo();
+    else pemutar.playVideo();
+  }
+
+  // Munculkan tiap bagian saat terlihat di layar
+  const pengamat = new IntersectionObserver(function (daftar) {
+    for (const item of daftar) {
+      if (item.isIntersecting) {
+        item.target.classList.add("tampil");
+        pengamat.unobserve(item.target);
+      }
+    }
+  }, { threshold: 0.1 });
+  document.querySelectorAll(".muncul").forEach(el => pengamat.observe(el));
 
   // Hitung mundur ke waktu akad
   const acara = new Date("2027-03-13T15:00:00+07:00");
 
   function hitungMundur() {
     const sisa = Math.floor((acara - new Date()) / 1000);
-    let teks = "Hari bahagia telah tiba!";
-    if (sisa > 0) {
-      const hari = Math.floor(sisa / 86400);
-      const jam = Math.floor(sisa % 86400 / 3600);
-      const menit = Math.floor(sisa % 3600 / 60);
-      const detik = sisa % 60;
-      teks = `${hari} hari ${jam} jam ${menit} menit ${detik} detik`;
+    const tempat = document.getElementById("hitung");
+    if (sisa <= 0) {
+      tempat.textContent = "Hari bahagia telah tiba!";
+      return;
     }
-    document.getElementById("hitung").textContent = teks;
+    const hari = Math.floor(sisa / 86400);
+    const jam = Math.floor(sisa % 86400 / 3600);
+    const menit = Math.floor(sisa % 3600 / 60);
+    const detik = sisa % 60;
+    tempat.innerHTML = `
+      <div class="kotak"><b>${hari}</b>Hari</div>
+      <div class="kotak"><b>${jam}</b>Jam</div>
+      <div class="kotak"><b>${menit}</b>Menit</div>
+      <div class="kotak"><b>${detik}</b>Detik</div>`;
   }
 
   hitungMundur();
   setInterval(hitungMundur, 1000);
+
+  // Ambil ucapan dari Google Sheets lalu tampilkan
+  async function muatUcapan() {
+    const daftar = document.getElementById("daftarUcapan");
+    try {
+      const jawaban = await fetch(linkSheet);
+      const semua = await jawaban.json();
+      daftar.innerHTML = "";
+      for (const item of semua) {
+        const kartu = document.createElement("div");
+        kartu.className = "kartu";
+        const penulis = document.createElement("b");
+        penulis.textContent = item.nama;
+        const isi = document.createElement("p");
+        isi.textContent = item.ucapan;
+        kartu.append(penulis, isi);
+        daftar.append(kartu);
+      }
+    } catch (error) {
+      daftar.textContent = "Ucapan belum bisa dimuat.";
+    }
+  }
+
+  // Kirim ucapan ke Google Sheets
+  async function kirimUcapan() {
+    const status = document.getElementById("status");
+    const tombol = document.getElementById("tombolKirim");
+    const data = {
+      nama: document.getElementById("isiNama").value.trim(),
+      hadir: document.getElementById("isiHadir").value,
+      ucapan: document.getElementById("isiUcapan").value.trim()
+    };
+
+    if (!data.nama || !data.ucapan) {
+      status.textContent = "Nama dan ucapan diisi dulu ya.";
+      return;
+    }
+
+    tombol.disabled = true;
+    status.textContent = "Mengirim...";
+    try {
+      const jawaban = await fetch(linkSheet, { method: "POST", body: JSON.stringify(data) });
+      if ((await jawaban.text()) !== "ok") throw new Error("gagal");
+      document.getElementById("isiUcapan").value = "";
+      status.textContent = "Terima kasih, ucapan Anda sudah terkirim!";
+      await muatUcapan();
+    } catch (error) {
+      status.textContent = "Maaf, belum terkirim. Coba lagi ya.";
+    }
+    tombol.disabled = false;
+  }
+
+  muatUcapan();
 </script>
+</body>
+</html>

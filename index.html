@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 4: Spotify -->
+<!-- versi 5: lagu mengulang -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -389,6 +389,32 @@
   const tombolMusik = document.getElementById("tombolMusik");
   let alatSpotify = null;
   let pemutar = null;
+  let posisiAkhir = 0;      // posisi lagu terakhir (milidetik)
+  let sedangUlang = false;
+
+  // Lagu atau cuplikan sudah habis? (cuplikan Spotify sekitar 30 detik)
+  function laguHabis(data) {
+    const posisi = Math.max(data.position || 0, posisiAkhir);
+    const habisPenuh = data.duration > 0 && posisi >= data.duration - 1500;
+    const habisCuplikan = posisi >= 28500 && posisi <= 31000;
+    return data.isPaused && (habisPenuh || habisCuplikan);
+  }
+
+  // Putar lagi dari awal
+  function ulangLagu() {
+    if (sedangUlang || document.hidden) return;
+    sedangUlang = true;
+    setTimeout(function () {
+      posisiAkhir = 0;
+      if (pemutar.restart) {
+        pemutar.restart();
+      } else {
+        pemutar.seek(0);
+        pemutar.play();
+      }
+      sedangUlang = false;
+    }, 800);
+  }
 
   // Alat resmi Spotify untuk mengatur lagu
   window.onSpotifyIframeApiReady = function (alat) { alatSpotify = alat; };
@@ -421,7 +447,12 @@
       // Coba langsung putar. Kalau ditolak HP, tamu menekan play di kartu
       kontrol.addListener("ready", function () { kontrol.play(); });
       kontrol.addListener("playback_update", function (e) {
+        if (laguHabis(e.data)) {
+          ulangLagu();
+          return;
+        }
         const berhenti = e.data.isPaused;
+        if (!berhenti) posisiAkhir = e.data.position || 0;
         if (!berhenti) tombolMusik.style.display = "block";
         tombolMusik.classList.toggle("mati", berhenti);
         tombolMusik.setAttribute("aria-label", berhenti ? "Nyalakan musik" : "Matikan musik");

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 3 -->
+<!-- versi 4: Spotify -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -202,17 +202,14 @@
   .kartu b { color: var(--hijau); }
   .kartu p { margin: 4px 0 0; }
 
-  /* LAGU KAMI */
-  #video {
-    position: relative;
-    max-width: 560px;
-    aspect-ratio: 16 / 9;
+  /* KARTU SPOTIFY */
+  #lagu {
+    max-width: 440px;
+    height: 80px;
     margin: 20px auto 0;
-    overflow: hidden;
-    border-radius: 18px;
-    background: var(--hijau);
   }
-  #video iframe { width: 100%; height: 100%; border: 0; display: block; }
+  #lagu iframe { width: 100%; height: 80px; border: 0; border-radius: 12px; display: block; }
+
   /* TOMBOL MUSIK */
   #tombolMusik {
     display: none;
@@ -310,7 +307,7 @@
     <div class="muncul">
       <p>Undangan Pernikahan</p>
       <h1>Aurel & Fauzan</h1>
-      <div id="video"></div>
+      <div id="lagu"></div>
       <img class="foto" src="foto.jpg.jpg" alt="Foto Aurel dan Fauzan">
       <p>Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari bahagia kami.</p>
     </div>
@@ -387,62 +384,53 @@
     }, 700);
   }
 
-  // LAGU: untuk mengganti lagu, ganti kode video YouTube di bawah ini
-  const idVideo = "VH8FsN-OI0k";
+  // LAGU: untuk mengganti lagu, ganti kode lagu Spotify di bawah ini
+  const idLagu = "1LwnJ36kvYmZVQ0Ol6ULn4";
   const tombolMusik = document.getElementById("tombolMusik");
+  let alatSpotify = null;
   let pemutar = null;
-  let musikNyala = false;
 
-  // Alat resmi YouTube untuk mengatur video
-  if (location.protocol !== "file:") {
-    const alat = document.createElement("script");
-    alat.src = "https://www.youtube.com/iframe_api";
-    document.head.append(alat);
-  }
+  // Alat resmi Spotify untuk mengatur lagu
+  window.onSpotifyIframeApiReady = function (alat) { alatSpotify = alat; };
+  const skripSpotify = document.createElement("script");
+  skripSpotify.src = "https://open.spotify.com/embed/iframe-api/v1";
+  skripSpotify.async = true;
+  document.head.append(skripSpotify);
 
   function putarLagu() {
-    const tempat = document.getElementById("video");
-    // Video YouTube hanya bisa diputar di link online
-    if (location.protocol === "file:") {
-      tempat.style.cssText = "aspect-ratio: auto; padding: 24px; color: white";
-      tempat.textContent = "Lagu akan menyala di link online (GitHub), bukan di file laptop.";
+    const tempat = document.getElementById("lagu");
+
+    // Cadangan kalau alat Spotify belum siap: tampilkan kartu biasa
+    if (!alatSpotify) {
+      const kartu = document.createElement("iframe");
+      kartu.src = "https://open.spotify.com/embed/track/" + idLagu;
+      kartu.title = "Spotify: Wals Akhir Zaman";
+      kartu.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+      tempat.replaceChildren(kartu);
       return;
     }
-    const bingkai = document.createElement("iframe");
-    bingkai.id = "lagu";
-    bingkai.title = "Rony Parulian - Wals Akhir Zaman";
-    bingkai.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-    bingkai.referrerPolicy = "strict-origin-when-cross-origin";
-    bingkai.src = "https://www.youtube.com/embed/" + idVideo
-      + "?autoplay=1&playsinline=1&rel=0&loop=1&playlist=" + idVideo
-      + "&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
-    tempat.replaceChildren(bingkai);
 
-    // Sambungkan tombol musik dengan video
-    if (window.YT && YT.Player) {
-      pemutar = new YT.Player("lagu", {
-        events: {
-          onStateChange: function (e) {
-            if (e.data === 1) {
-              musikNyala = true;
-              tombolMusik.style.display = "block";
-              tombolMusik.classList.remove("mati");
-              tombolMusik.setAttribute("aria-label", "Matikan musik");
-            } else if (e.data === 2) {
-              musikNyala = false;
-              tombolMusik.classList.add("mati");
-              tombolMusik.setAttribute("aria-label", "Nyalakan musik");
-            }
-          }
-        }
+    const wadah = document.createElement("div");
+    tempat.replaceChildren(wadah);
+    alatSpotify.createController(wadah, {
+      uri: "spotify:track:" + idLagu,
+      width: "100%",
+      height: 80
+    }, function (kontrol) {
+      pemutar = kontrol;
+      // Coba langsung putar. Kalau ditolak HP, tamu menekan play di kartu
+      kontrol.addListener("ready", function () { kontrol.play(); });
+      kontrol.addListener("playback_update", function (e) {
+        const berhenti = e.data.isPaused;
+        if (!berhenti) tombolMusik.style.display = "block";
+        tombolMusik.classList.toggle("mati", berhenti);
+        tombolMusik.setAttribute("aria-label", berhenti ? "Nyalakan musik" : "Matikan musik");
       });
-    }
+    });
   }
 
   function gantiMusik() {
-    if (!pemutar) return;
-    if (musikNyala) pemutar.pauseVideo();
-    else pemutar.playVideo();
+    if (pemutar) pemutar.togglePlay();
   }
 
   // Munculkan tiap bagian saat terlihat di layar

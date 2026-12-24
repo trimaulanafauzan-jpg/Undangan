@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 5: lagu mengulang -->
+<!-- versi 6: lagu mengulang -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -390,7 +390,7 @@
   let alatSpotify = null;
   let pemutar = null;
   let posisiAkhir = 0;      // posisi lagu terakhir (milidetik)
-  let sedangUlang = false;
+  let jedaUlang = null;
 
   // Lagu atau cuplikan sudah habis? (cuplikan Spotify sekitar 30 detik)
   function laguHabis(data) {
@@ -400,19 +400,14 @@
     return data.isPaused && (habisPenuh || habisCuplikan);
   }
 
-  // Putar lagi dari awal
+  // Putar lagi dari awal. Setelah cuplikan habis, Spotify hanya
+  // mau diputar lagi lewat togglePlay
   function ulangLagu() {
-    if (sedangUlang || document.hidden) return;
-    sedangUlang = true;
-    setTimeout(function () {
+    if (jedaUlang || document.hidden) return;
+    jedaUlang = setTimeout(function () {
+      jedaUlang = null;
       posisiAkhir = 0;
-      if (pemutar.restart) {
-        pemutar.restart();
-      } else {
-        pemutar.seek(0);
-        pemutar.play();
-      }
-      sedangUlang = false;
+      pemutar.togglePlay();
     }, 800);
   }
 
@@ -461,7 +456,10 @@
   }
 
   function gantiMusik() {
-    if (pemutar) pemutar.togglePlay();
+    if (!pemutar) return;
+    clearTimeout(jedaUlang);
+    jedaUlang = null;
+    pemutar.togglePlay();
   }
 
   // Munculkan tiap bagian saat terlihat di layar

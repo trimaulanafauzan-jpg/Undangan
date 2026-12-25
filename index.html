@@ -1,8 +1,23 @@
 <!DOCTYPE html>
-<!-- versi 23: nama, foto dan judul lebih besar -->
+<!-- versi 28: rekening dan alamat kado -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
+<script>
+  // KADO: isi di antara tanda kutip. Yang kosong tidak akan muncul di undangan.
+  const KADO = {
+    bank1:   "SeaBank",
+    nomor1:  "901016059850",
+    nama1:   "Aurellien Dheazahra Sandra",
+
+    bank2:   "SeaBank",
+    nomor2:  "901949656410",
+    nama2:   "Mochamad Fauzan Tri Maulana",
+
+    penerima: "Aurellien DS",
+    alamat:   "Jl. Encep Kartawiria No. 17, RT.01 RW.08, Kel. Citeureup, Kec. Cimahi Utara, Kota Cimahi 40512 (Ruko Pegadaian Sebrang Polsek Cimahi)"
+  };
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Undangan Aurel & Fauzan</title>
 <!-- Tampilan link saat dibagikan di WhatsApp -->
@@ -237,7 +252,7 @@
   }
 
   /* RANGKAIAN BUNGA di sudut */
-  #isi { overflow: hidden; }   /* supaya bunga di tepi tidak membuat halaman bergeser */
+  #isi { overflow: hidden; overflow: clip; }   /* supaya bunga di tepi tidak membuat halaman bergeser */
   .bunga {
     position: absolute !important; z-index: 1;
     width: 132px; height: 132px;
@@ -413,6 +428,10 @@
     margin: 0 0 10px;
   }
   .mempelai p { margin: 0 0 4px; }
+  .mempelai .anak-ke { font-style: italic; }
+  .mempelai .putra-dari { margin-top: 20px; font-size: 14px; }
+  .mempelai .putra-dari::before { content: ""; display: block; width: 48px; height: 1.5px; margin: 0 auto 18px; background: var(--emas); }
+  .mempelai .ortu { font-size: 18px; font-weight: 600; color: var(--merah); }
   .dan {
     color: var(--merah);
     font-family: var(--huruf);
@@ -515,6 +534,19 @@
     text-align: left;
   }
   .info b { display: block; color: var(--merah); }
+
+  /* KADO */
+  #kado[hidden] { display: none; }
+  .kado-isi { max-width: 440px; margin: 0 auto; }
+  .kado-kartu {
+    margin-top: 16px; padding: 24px 20px;
+    background: var(--krem); color: var(--teks);
+    border-radius: 18px; box-shadow: 0 8px 20px rgba(40,10,15,.25);
+  }
+  .kado-kartu p { margin: 0; overflow-wrap: anywhere; text-wrap: balance; }
+  .kado-kartu .bank { color: var(--merah); font-weight: 600; font-size: 19px; }
+  .kado-kartu .nomor { font-size: 26px; line-height: 1.5; letter-spacing: .04em; color: var(--hijau); font-variant-numeric: lining-nums; }
+  .kado-kartu button { margin-top: 14px; padding: 10px 24px; font-size: 15px; }
 
   /* UCAPAN */
   input, select, textarea {
@@ -742,15 +774,17 @@
     <div class="mempelai">
       <img class="foto-profil" src="aurel-2.jpg" alt="Foto Aurel" loading="lazy">
       <p class="nama-lengkap">Aurellien Dheazahra Sandra, S.Psi.</p>
-      <p>Anak pertama dari empat bersaudara</p>
-      <p>Putri dari Bapak Welex Sandra<br>dan Ibu Yenny Anggraeni</p>
+      <p class="anak-ke">Anak pertama dari empat bersaudara</p>
+      <p class="putra-dari">Putri dari</p>
+      <p class="ortu">Bapak Welex Sandra<br>&amp; Ibu Yenny Anggraeni</p>
     </div>
     <p class="dan">&amp;</p>
     <div class="mempelai">
       <img class="foto-profil" src="fauzan-3.jpg" alt="Foto Fauzan" loading="lazy">
       <p class="nama-lengkap">Moch Fauzan <span style="white-space: nowrap">Tri Maulana, S.Psi.</span></p>
-      <p>Anak ketiga dari tiga bersaudara</p>
-      <p>Putra dari Alm. Bapak Moch Rachmat<br>dan Ibu Ai Rachmat</p>
+      <p class="anak-ke">Anak ketiga dari tiga bersaudara</p>
+      <p class="putra-dari">Putra dari</p>
+      <p class="ortu">Bapak Moch. Rachmat (Alm)<br>&amp; Ibu Ai Rachmat</p>
     </div>
   </div>
 
@@ -837,6 +871,14 @@
     <img alt="Foto prewedding Aurel dan Fauzan">
     <button>Tutup</button>
   </dialog>
+
+  <!-- KADO: isinya diatur di bagian paling atas file ini -->
+  <div class="bagian pita pita-merah muncul" id="kado" hidden>
+    <h2>Tanda Kasih</h2>
+    <div class="garis"></div>
+    <p>Kehadiran dan doa Anda sudah menjadi hadiah terindah bagi kami. Bagi yang ingin mengirim tanda kasih, dapat melalui:</p>
+    <div class="kado-isi"></div>
+  </div>
 
   <div class="bagian pita pita-krem muncul">
     <svg class="bunga b-kanan" aria-hidden="true"><use href="#rangkai"/></svg>
@@ -1019,6 +1061,41 @@
     kotak.querySelector("img").src = nama;
     kotak.showModal();
   }
+
+  // Kado: tampilkan hanya yang sudah diisi
+  function kartuKado(baris, teksTombol, salinan) {
+    const kartu = document.createElement("div");
+    kartu.className = "kado-kartu";
+    baris.forEach(function (b) {
+      if (!b[1]) return;
+      const p = document.createElement("p");
+      p.className = b[0];
+      p.textContent = b[1];
+      kartu.append(p);
+    });
+    const tombol = document.createElement("button");
+    tombol.textContent = teksTombol;
+    tombol.onclick = async function () {
+      try {
+        await navigator.clipboard.writeText(salinan);
+        tombol.textContent = "Sudah disalin";
+      } catch (e) {
+        tombol.textContent = "Tekan lama teksnya untuk menyalin";
+      }
+      setTimeout(function () { tombol.textContent = teksTombol; }, 2500);
+    };
+    kartu.append(tombol);
+    document.querySelector(".kado-isi").append(kartu);
+    document.getElementById("kado").hidden = false;
+  }
+  [1, 2].forEach(function (n) {
+    const nomor = KADO["nomor" + n].trim();
+    if (nomor) kartuKado([["bank", KADO["bank" + n]], ["nomor", nomor], ["", KADO["nama" + n] && "a.n. " + KADO["nama" + n]]], "Salin nomor", nomor.replace(/[^0-9]/g, ""));
+  });
+  if (KADO.alamat.trim()) kartuKado([["bank", "Alamat kirim kado"], ["", KADO.penerima], ["", KADO.alamat]], "Salin alamat", [KADO.penerima, KADO.alamat].filter(Boolean).join("\n"));
+
+  // Jaga supaya halaman tidak pernah bergeser ke samping
+  document.getElementById("isi").addEventListener("scroll", function () { this.scrollLeft = 0; });
 
   // Galeri geser: tandai foto yang sedang di tengah
   const galeri = document.querySelector(".galeri");

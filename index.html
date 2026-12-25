@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 17: sampul foto, salam, kelopak -->
+<!-- versi 18: amplop -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -134,28 +134,72 @@
     #pembuka .kiri-bawah, #pembuka .kanan-bawah { bottom: -30px; }
   }
 
-  /* FOTO SAMPUL */
-  #fotoSampul { position: absolute !important; inset: 0 0 auto 0; height: 66%; z-index: 0 !important; overflow: hidden; }
-  #fotoSampul img {
-    width: 100%; height: 100%;
-    object-fit: cover; object-position: 50% 38%;
-    animation: gerakPelan 16s ease-in-out infinite alternate;
+  /* AMPLOP */
+  #pembuka p { margin-bottom: 4px; }
+  #pembuka #tamu { margin-bottom: 6px; }
+  #pembuka .atas, #pembuka .bawah { transition: opacity 0.5s; width: 100%; }
+  #amplop {
+    position: relative; z-index: 2 !important;
+    width: min(78vw, 330px, 50vh);
+    aspect-ratio: 3 / 2;
+    margin: 22px 0 26px;
+    perspective: 1000px;
+    cursor: pointer;
+    filter: drop-shadow(0 10px 16px rgba(25,30,10,.38));
+    animation: ayun 3.2s ease-in-out infinite;
   }
-  #fotoSampul::after {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(to bottom, rgba(90,99,50,0) 58%, rgba(90,99,50,.8) 84%, var(--hijau) 99%);
+  #amplop > * { position: absolute; }
+  #amplop svg { display: block; width: 100%; height: 100%; }
+  #amplop .belakang { inset: 0; z-index: 1; background: #c9b891; border-radius: 6px; }
+  #amplop .surat {
+    inset: 5% 4%; z-index: 2;
+    padding: 6px; background: white; border-radius: 4px;
   }
-  @keyframes gerakPelan { from { transform: scale(1); } to { transform: scale(1.09); } }
-  #pembuka { justify-content: flex-end; padding-bottom: clamp(28px, 8vh, 80px); }
-  #pembuka p { margin-bottom: 6px; }
-  #pembuka #tamu { margin-bottom: 8px; }
+  #amplop .surat img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; border-radius: 2px; }
+  #amplop .saku { inset: 0; z-index: 3; border-radius: 6px; overflow: hidden; }
+  #amplop .lidah { left: 0; top: 0; width: 100%; height: 60%; z-index: 4; transform-origin: top; }
+  #amplop .segel {
+    left: 50%; top: 58%; z-index: 5;
+    width: 68px; height: 68px; margin: -34px 0 0 -34px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
+    background: radial-gradient(circle at 35% 30%, #b3485a, var(--merah) 60%, #74222e);
+    box-shadow: 0 3px 6px rgba(50,15,15,.4), inset 0 0 0 5px rgba(255,255,255,.09);
+    color: #f8e6dc; font: 18px/1 var(--huruf); white-space: nowrap;
+  }
+  @keyframes ayun { 50% { transform: translateY(-6px); } }
 
-  /* Layar lebar (laptop): foto di kanan, tulisan di kiri */
-  @media (min-aspect-ratio: 1/1) {
-    #pembuka { justify-content: center; padding: 24px 54% 24px 4%; }
-    #pembuka h1 { font-size: clamp(32px, 5vw, 72px); }
-    #fotoSampul { left: 50%; height: 100%; }
-    #fotoSampul::after { background: none; }
+  /* Urutan saat dibuka: segel lepas, tutup terbuka, foto keluar */
+  #pembuka.buka .atas, #pembuka.buka .bawah { opacity: 0; }
+  #pembuka.buka #amplop { animation: none; }
+  #pembuka.buka .segel { transform: scale(1.35); opacity: 0; transition: transform 0.35s, opacity 0.35s; }
+  #pembuka.buka .lidah { animation: bukaLidah 0.8s 0.25s ease-in-out forwards; }
+  #pembuka.buka .surat { animation: suratKeluar 2.3s 0.9s ease-in-out forwards; }
+  @keyframes bukaLidah {
+    0% { transform: rotateX(0); z-index: 4; }
+    50% { z-index: 4; }
+    51% { z-index: 1; }
+    100% { transform: rotateX(180deg); z-index: 1; }
+  }
+  @keyframes suratKeluar {
+    0%   { transform: none; z-index: 2; }
+    48%  { transform: translateY(-112%); z-index: 2; }
+    49%  { z-index: 6; }
+    85%, 100% { transform: translateY(-14%) scale(1.22); z-index: 6; }
+  }
+  @media (max-height: 640px) {
+    #amplop { margin: 12px 0 14px; }
+    #pembuka h1 { margin: 4px 0; }
+    #tamu { font-size: 20px; }
+  }
+
+  @media (max-height: 430px) {
+    #pembuka { padding: 8px 24px; }
+    #pembuka h1 { font-size: 34px; margin: 0; }
+    #pembuka .atas p { display: none; }
+    #amplop { width: 42vh; margin: 6px 0 8px; }
+    #amplop .segel { transform: scale(.75); }
+    #pembuka button { margin-top: 2px; padding: 9px 28px; }
   }
 
   /* KELOPAK BUNGA */
@@ -176,14 +220,9 @@
   }
   .salam { color: var(--merah); font-style: italic; }
   #penutup .salam { color: var(--krem); }
-  @media (max-height: 640px) {
-    #pembuka { padding-bottom: 20px; }
-    #pembuka h1 { margin: 4px 0; }
-    #tamu { font-size: 20px; }
-  }
 
   @media (prefers-reduced-motion: reduce) {
-    #fotoSampul img { animation: none; }
+    #amplop { animation: none; }
     #kelopak { display: none; }
   }
 
@@ -471,12 +510,32 @@
 
 <!-- HALAMAN PEMBUKA -->
 <div id="pembuka">
-  <div id="fotoSampul"><img src="galeri-1-2.jpg" alt=""></div>
-  <p>Undangan Pernikahan</p>
-  <h1>Aurel & Fauzan</h1>
-  <p style="margin-top: 14px">Kepada Yth.</p>
-  <p id="tamu">Tamu Undangan</p>
-  <button onclick="bukaUndangan()">Buka Undangan</button>
+  <svg class="daun kiri-atas" aria-hidden="true"><use href="#daun"/></svg>
+  <svg class="daun kanan-atas" aria-hidden="true"><use href="#daun"/></svg>
+  <svg class="daun kiri-bawah" aria-hidden="true"><use href="#daun"/></svg>
+  <svg class="daun kanan-bawah" aria-hidden="true"><use href="#daun"/></svg>
+  <div class="atas">
+    <p>Undangan Pernikahan</p>
+    <h1>Aurel & Fauzan</h1>
+  </div>
+  <div id="amplop" onclick="bukaUndangan()" aria-hidden="true">
+    <div class="belakang"></div>
+    <div class="surat"><img src="galeri-1-2.jpg" alt=""></div>
+    <div class="saku"><svg viewBox="0 0 300 200" preserveAspectRatio="none">
+      <path d="M0 0 L152 112 L0 200Z" fill="#eadfc6"/>
+      <path d="M300 0 L148 112 L300 200Z" fill="#eadfc6"/>
+      <path d="M0 200 L136 98 Q150 88 164 98 L300 200Z" fill="#f3ead6" stroke="#d3c5a3"/>
+    </svg></div>
+    <div class="lidah"><svg viewBox="0 0 300 120" preserveAspectRatio="none">
+      <path d="M0 0 H300 L164 111 Q150 121 136 111Z" fill="#f6eedd" stroke="#d0c19d"/>
+    </svg></div>
+    <div class="segel">A&amp;F</div>
+  </div>
+  <div class="bawah">
+    <p>Kepada Yth.</p>
+    <p id="tamu">Tamu Undangan</p>
+    <button onclick="bukaUndangan()">Buka Undangan</button>
+  </div>
 </div>
 
 <!-- TOMBOL MUSIK (muncul setelah lagu menyala) -->
@@ -639,18 +698,24 @@
     document.getElementById("isiNama").value = nama;
   }
 
-  // Dijalankan saat tombol diklik
+  // Dijalankan saat amplop atau tombol diklik
+  let sudahDiklik = false;
   function bukaUndangan() {
+    if (sudahDiklik) return;
+    sudahDiklik = true;
     const pembuka = document.getElementById("pembuka");
-    pembuka.classList.add("tutup");
+    pembuka.classList.add("buka");
     putarLagu();
-    taburKelopak();
-    document.getElementById("isi").inert = false;
-    document.body.classList.remove("terkunci");
-    window.scrollTo(0, 0);
+    // Tunggu amplop selesai terbuka, baru masuk ke isi undangan
+    const tanpaGerak = matchMedia("(prefers-reduced-motion: reduce)").matches;
     setTimeout(function () {
-      pembuka.style.display = "none";
-    }, 700);
+      pembuka.classList.add("tutup");
+      document.getElementById("isi").inert = false;
+      document.body.classList.remove("terkunci");
+      window.scrollTo(0, 0);
+      taburKelopak();
+      setTimeout(function () { pembuka.style.display = "none"; }, 700);
+    }, tanpaGerak ? 0 : 3300);
   }
 
   // Kelopak bunga jatuh pelan sebentar, lalu hilang sendiri

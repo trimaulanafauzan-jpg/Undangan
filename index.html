@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 20: halaman utama dengan tanggal -->
+<!-- versi 21: urutan dan cerita dirapikan -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -444,7 +444,11 @@
   #fotoBesar button { margin: 12px auto 0; display: block; padding: 10px 26px; background: var(--krem); color: var(--hijau); }
 
   /* CERITA DAN INFO TAMU */
-  .cerita { max-width: 560px; margin: 0 auto; line-height: 1.9; }
+  .cerita { max-width: 520px; margin: 0 auto; line-height: 1.9; text-wrap: pretty; }
+  .cerita + .cerita::before {
+    content: ""; display: block; width: 8px; height: 8px; margin: 22px auto;
+    background: var(--merah); transform: rotate(45deg);
+  }
   .warna {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -688,13 +692,7 @@
     </div>
   </div>
 
-  <!-- CERITA -->
-  <div class="bagian pita pita-pasir muncul">
-    <h2>Cerita Kami</h2>
-    <div class="garis"></div>
-    <p class="cerita">Kami tidak pernah tahu pasti kapan rasa ini mulai tumbuh. Hanya dua orang yang dipertemukan dalam keseharian yang sama, lalu perlahan terbiasa untuk saling ada. Kami tidak selalu sejalan, tetapi lima kali musim berganti, kami selalu menemukan alasan untuk kembali pada orang yang sama. Kini, dengan restu keluarga, kami melangkah dalam ikatan yang lebih mulia. Semoga kami tetap menjadi dua insan yang tak lelah saling memilih, menuliskan kisah seumur hidup dengan nama yang sama di setiap lembarannya.</p>
-  </div>
-
+  <!-- HITUNG MUNDUR, WAKTU DAN TEMPAT -->
   <div class="bagian pita pita-merah muncul">
     <h2>Menuju Hari Bahagia</h2>
     <div class="garis"></div>
@@ -717,10 +715,19 @@
       </div>
     </div>
     <h3>Lokasi</h3>
-    <p>Temu Space dan Pakuhaji Highland Eco Resort<br>Ngamprah, Kabupaten Bandung Barat, Jawa Barat 40552</p>
+    <p>Temu Space dan<br>Pakuhaji Highland Eco Resort<br>Ngamprah, Kabupaten Bandung Barat<br>Jawa Barat 40552</p>
     <a class="tombol" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Pakuhaji+Highland+Eco+Resort+Ngamprah">Buka Google Maps</a>
     <br>
     <a class="tombol garis-tepi" id="kalender" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pernikahan%20Aurel%20%26%20Fauzan&amp;dates=20270313T080000Z/20270313T140000Z&amp;ctz=Asia/Jakarta&amp;details=Akad%20Nikah%20pukul%2015%3A00%20WIB%0AResepsi%20pukul%2018%3A00%20WIB%0A%0AUndangan%3A%20https%3A//trimaulanafauzan-jpg.github.io/Undangan/&amp;location=Temu%20Space%20dan%20Pakuhaji%20Highland%20Eco%20Resort%2C%20Ngamprah%2C%20Kabupaten%20Bandung%20Barat%2C%20Jawa%20Barat%2040552">Simpan ke Kalender</a>
+  </div>
+
+  <!-- CERITA -->
+  <div class="bagian pita pita-pasir muncul">
+    <h2>Cerita Kami</h2>
+    <div class="garis"></div>
+    <p class="cerita">Kami tidak pernah tahu pasti kapan rasa ini mulai tumbuh. Hanya dua orang yang dipertemukan dalam keseharian yang sama, lalu perlahan terbiasa untuk saling ada.</p>
+    <p class="cerita">Kami tidak selalu sejalan, tetapi lima kali musim berganti, kami selalu menemukan alasan untuk kembali pada orang yang sama.</p>
+    <p class="cerita">Kini, dengan restu keluarga, kami melangkah dalam ikatan yang lebih mulia. Semoga kami tetap menjadi dua insan yang tak lelah saling memilih, menuliskan kisah seumur hidup dengan nama yang sama di setiap lembarannya.</p>
   </div>
 
   <!-- INFO TAMU -->

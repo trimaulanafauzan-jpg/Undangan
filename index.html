@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 11: tema merah -->
+<!-- versi 12: lagu di HP -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -89,11 +89,11 @@
 
   /* HALAMAN PEMBUKA */
   #pembuka {
-    position: relative;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
     overflow: hidden;
-    min-height: 100vh;
-    min-height: 100svh;
-    padding: 150px 24px;
+    padding: 24px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -102,7 +102,8 @@
     color: var(--krem);
     transition: opacity 0.7s;
   }
-  #pembuka.tutup { position: fixed; inset: 0; z-index: 20; opacity: 0; }
+  #pembuka.tutup { opacity: 0; pointer-events: none; }
+  body.terkunci { overflow: hidden; height: 100vh; }
   #pembuka h1 { color: white; }
   #pembuka .daun { color: var(--daun-gelap); }
   #pembuka button { background: var(--krem); color: var(--merah); font-weight: 600; }
@@ -113,8 +114,14 @@
     overflow-wrap: anywhere;
   }
 
+  #pembuka > :not(.daun) { position: relative; z-index: 1; }
+  @media (max-height: 640px) {
+    #pembuka .daun { width: 60px; height: 138px; }
+    #pembuka .kiri-atas, #pembuka .kanan-atas { top: -30px; }
+    #pembuka .kiri-bawah, #pembuka .kanan-bawah { bottom: -30px; }
+  }
+
   /* ISI UNDANGAN */
-  #isi { display: none; }
   .bagian {
     position: relative;
     max-width: 760px;
@@ -281,6 +288,7 @@
   .kartu p { margin: 4px 0 0; }
 
   /* KARTU SPOTIFY */
+  #ajakan { display: none; margin: 20px 0 -8px; color: var(--merah); font-weight: 600; }
   #lagu {
     max-width: 440px;
     height: 80px;
@@ -340,7 +348,7 @@
   }
 </style>
 </head>
-<body>
+<body class="terkunci">
 
 <!-- GAMBAR DAUN (dipakai berulang kali di bawah) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -381,7 +389,7 @@
 <button id="tombolMusik" onclick="gantiMusik()" aria-label="Matikan musik">&#9834;</button>
 
 <!-- ISI UNDANGAN -->
-<div id="isi">
+<div id="isi" inert>
 
   <div class="bagian" id="sampul">
     <svg class="daun kiri-atas" aria-hidden="true"><use href="#daun"/></svg>
@@ -389,6 +397,7 @@
     <div class="muncul">
       <p>Undangan Pernikahan</p>
       <h1>Aurel & Fauzan</h1>
+      <p id="ajakan">Ketuk &#9654;&#xFE0E; untuk memutar lagu kami</p>
       <div id="lagu"></div>
       <img class="foto" src="foto-utama-2.jpg" alt="Foto Aurel dan Fauzan">
       <p>Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari bahagia kami.</p>
@@ -413,7 +422,7 @@
     </div>
     <p class="dan">&amp;</p>
     <div class="mempelai">
-      <img class="foto-profil" src="fauzan-2.jpg" alt="Foto Fauzan" loading="lazy">
+      <img class="foto-profil" src="fauzan-3.jpg" alt="Foto Fauzan" loading="lazy">
       <p class="nama-lengkap">Moch Fauzan Tri Maulana</p>
       <p>Anak ketiga dari tiga bersaudara</p>
       <p>Putra dari Alm. Bapak Moch Rachmat<br>dan Ibu Ai Rachmat</p>
@@ -503,9 +512,10 @@
   function bukaUndangan() {
     const pembuka = document.getElementById("pembuka");
     pembuka.classList.add("tutup");
-    document.getElementById("isi").style.display = "block";
-    window.scrollTo(0, 0);
     putarLagu();
+    document.getElementById("isi").inert = false;
+    document.body.classList.remove("terkunci");
+    window.scrollTo(0, 0);
     setTimeout(function () {
       pembuka.style.display = "none";
     }, 700);
@@ -516,76 +526,63 @@
   const tombolMusik = document.getElementById("tombolMusik");
   let alatSpotify = null;
   let pemutar = null;
-  let posisiAkhir = 0;      // posisi lagu terakhir (milidetik)
-  let jedaUlang = null;
 
-  // Lagu atau cuplikan sudah habis? (cuplikan Spotify sekitar 30 detik)
-  function laguHabis(data) {
-    const posisi = Math.max(data.position || 0, posisiAkhir);
-    const habisPenuh = data.duration > 0 && posisi >= data.duration - 1500;
-    const habisCuplikan = posisi >= 28500 && posisi <= 31000;
-    return data.isPaused && (habisPenuh || habisCuplikan);
-  }
+  // Pemutar Spotify disiapkan sejak awal, supaya lagu bisa langsung
+  // diputar tepat saat tombol Buka Undangan ditekan (penting untuk HP)
+  let sudahDibuka = false;
+  let pemutarSiap = false;
+  let laguJalan = false;
 
-  // Putar lagi dari awal. Setelah cuplikan habis, Spotify hanya
-  // mau diputar lagi lewat togglePlay
-  function ulangLagu() {
-    if (jedaUlang || document.hidden) return;
-    jedaUlang = setTimeout(function () {
-      jedaUlang = null;
-      posisiAkhir = 0;
-      pemutar.togglePlay();
-    }, 800);
-  }
-
-  // Alat resmi Spotify untuk mengatur lagu
-  window.onSpotifyIframeApiReady = function (alat) { alatSpotify = alat; };
+  window.onSpotifyIframeApiReady = function (alat) {
+    alatSpotify = alat;
+    const wadah = document.createElement("div");
+    document.getElementById("lagu").replaceChildren(wadah);
+    alat.createController(wadah, {
+      uri: "spotify:track:" + idLagu,
+      width: "100%",
+      height: 80
+    }, function (kontrol) {
+      pemutar = kontrol;
+      kontrol.addListener("ready", function () {
+        pemutarSiap = true;
+        if (sudahDibuka && !laguJalan) kontrol.play();
+      });
+      kontrol.addListener("playback_update", function (e) {
+        const berhenti = e.data.isPaused;
+        if (!berhenti) {
+          laguJalan = true;
+          tombolMusik.style.display = "block";
+          document.getElementById("ajakan").style.display = "none";
+        }
+        tombolMusik.classList.toggle("mati", berhenti);
+        tombolMusik.setAttribute("aria-label", berhenti ? "Nyalakan musik" : "Matikan musik");
+      });
+    });
+  };
   const skripSpotify = document.createElement("script");
   skripSpotify.src = "https://open.spotify.com/embed/iframe-api/v1";
   skripSpotify.async = true;
   document.head.append(skripSpotify);
 
   function putarLagu() {
-    const tempat = document.getElementById("lagu");
-
-    // Cadangan kalau alat Spotify belum siap: tampilkan kartu biasa
-    if (!alatSpotify) {
-      const kartu = document.createElement("iframe");
-      kartu.src = "https://open.spotify.com/embed/track/" + idLagu;
-      kartu.title = "Spotify: Wals Akhir Zaman";
-      kartu.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-      tempat.replaceChildren(kartu);
-      return;
-    }
-
-    const wadah = document.createElement("div");
-    tempat.replaceChildren(wadah);
-    alatSpotify.createController(wadah, {
-      uri: "spotify:track:" + idLagu,
-      width: "100%",
-      height: 80
-    }, function (kontrol) {
-      pemutar = kontrol;
-      // Coba langsung putar. Kalau ditolak HP, tamu menekan play di kartu
-      kontrol.addListener("ready", function () { kontrol.play(); });
-      kontrol.addListener("playback_update", function (e) {
-        if (false) {
-          ulangLagu();
-          return;
-        }
-        const berhenti = e.data.isPaused;
-        if (!berhenti) posisiAkhir = e.data.position || 0;
-        if (!berhenti) tombolMusik.style.display = "block";
-        tombolMusik.classList.toggle("mati", berhenti);
-        tombolMusik.setAttribute("aria-label", berhenti ? "Nyalakan musik" : "Matikan musik");
-      });
-    });
+    sudahDibuka = true;
+    if (pemutar && pemutarSiap) pemutar.play();
+    // Kalau HP menolak memutar otomatis, tampilkan ajakan kecil
+    setTimeout(function () {
+      if (laguJalan) return;
+      document.getElementById("ajakan").style.display = "block";
+      if (!alatSpotify) {
+        const kartu = document.createElement("iframe");
+        kartu.src = "https://open.spotify.com/embed/track/" + idLagu;
+        kartu.title = "Spotify: Wals Akhir Zaman";
+        kartu.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+        document.getElementById("lagu").replaceChildren(kartu);
+      }
+    }, 3500);
   }
 
   function gantiMusik() {
     if (!pemutar) return;
-    clearTimeout(jedaUlang);
-    jedaUlang = null;
     pemutar.togglePlay();
   }
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 13: kalender dan tampilan WhatsApp -->
+<!-- versi 16: font baru dan gelar -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -10,12 +10,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Undangan Pernikahan Aurel &amp; Fauzan">
 <meta property="og:description" content="Sabtu, 13 Maret 2027. Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari bahagia kami.">
-<meta property="og:image" content="https://trimaulanafauzan-jpg.github.io/Undangan/kartu-undangan.jpg">
+<meta property="og:image" content="https://trimaulanafauzan-jpg.github.io/Undangan/kartu-undangan-2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Parisienne&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 
 <style>
   /* WARNA: ganti di sini, seluruh undangan ikut berubah */
@@ -23,6 +23,7 @@
     --hijau: #5a6332;
     --hijau-muda: #a5ad7c;
     --daun-gelap: #8c9560;
+    --huruf: "Parisienne", cursive;   /* font nama dan judul */
     --krem: #f6f3ea;
     --merah: #8e2f3c;
     --merah-buah: #c4515c;
@@ -42,16 +43,16 @@
   }
   h1 {
     color: var(--hijau);
-    font-family: "Great Vibes", cursive;
-    font-size: clamp(54px, 15vw, 84px);
+    font-family: var(--huruf);
+    font-size: clamp(36px, 12.2vw, 72px);
     font-weight: normal;
     line-height: 1.15;
     margin: 12px 0;
   }
   h2 {
     color: var(--hijau);
-    font-family: "Great Vibes", cursive;
-    font-size: 42px;
+    font-family: var(--huruf);
+    font-size: clamp(30px, 8.6vw, 40px);
     font-weight: normal;
     line-height: 1.2;
     margin: 0 0 20px;
@@ -211,15 +212,15 @@
   /* PROFIL MEMPELAI */
   .nama-lengkap {
     color: var(--hijau);
-    font-family: "Great Vibes", cursive;
-    font-size: clamp(32px, 9vw, 44px);
+    font-family: var(--huruf);
+    font-size: clamp(26px, 7.6vw, 38px);
     line-height: 1.25;
     margin: 0 0 10px;
   }
   .mempelai p { margin: 0 0 4px; }
   .dan {
     color: var(--merah);
-    font-family: "Great Vibes", cursive;
+    font-family: var(--huruf);
     font-size: 48px;
     line-height: 1;
     margin: 28px 0;
@@ -265,6 +266,37 @@
   #fotoBesar::backdrop { background: rgba(30, 34, 16, 0.88); }
   #fotoBesar img { display: block; max-width: 94vw; max-height: 86vh; border-radius: 12px; }
   #fotoBesar button { margin: 12px auto 0; display: block; padding: 10px 26px; background: var(--krem); color: var(--hijau); }
+
+  /* CERITA DAN INFO TAMU */
+  .cerita { max-width: 560px; margin: 0 auto; line-height: 1.9; }
+  .warna {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px 8px;
+    max-width: 340px;
+    margin: 16px auto 40px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .warna i {
+    display: block;
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    border: 3px solid white;
+    outline: 1px solid #cfc7b0;
+  }
+  .info {
+    max-width: 480px;
+    margin: 0 auto 12px;
+    padding: 16px 20px;
+    background: white;
+    border-left: 4px solid var(--merah);
+    border-radius: 12px;
+    text-align: left;
+  }
+  .info b { display: block; color: var(--merah); }
 
   /* UCAPAN */
   input, select, textarea {
@@ -434,10 +466,17 @@
     <p class="dan">&amp;</p>
     <div class="mempelai">
       <img class="foto-profil" src="fauzan-3.jpg" alt="Foto Fauzan" loading="lazy">
-      <p class="nama-lengkap">Moch Fauzan Tri Maulana</p>
+      <p class="nama-lengkap">Moch Fauzan <span style="white-space: nowrap">Tri Maulana, S.Psi.</span></p>
       <p>Anak ketiga dari tiga bersaudara</p>
       <p>Putra dari Alm. Bapak Moch Rachmat<br>dan Ibu Ai Rachmat</p>
     </div>
+  </div>
+
+  <!-- CERITA -->
+  <div class="bagian muncul">
+    <h2>Cerita Kami</h2>
+    <div class="garis"></div>
+    <p class="cerita">Kami tidak pernah tahu pasti kapan rasa ini mulai tumbuh. Hanya dua orang yang dipertemukan dalam keseharian yang sama, lalu perlahan terbiasa untuk saling ada. Kami tidak selalu sejalan, tetapi lima kali musim berganti, kami selalu menemukan alasan untuk kembali pada orang yang sama. Kini, dengan restu keluarga, kami melangkah dalam ikatan yang lebih mulia. Semoga kami tetap menjadi dua insan yang tak lelah saling memilih, menuliskan kisah seumur hidup dengan nama yang sama di setiap lembarannya.</p>
   </div>
 
   <div class="bagian muncul">
@@ -468,6 +507,25 @@
     <a class="tombol garis-tepi" id="kalender" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pernikahan%20Aurel%20%26%20Fauzan&amp;dates=20270313T080000Z/20270313T140000Z&amp;ctz=Asia/Jakarta&amp;details=Akad%20Nikah%20pukul%2015%3A00%20WIB%0AResepsi%20pukul%2018%3A00%20WIB%0A%0AUndangan%3A%20https%3A//trimaulanafauzan-jpg.github.io/Undangan/&amp;location=Temu%20Space%20dan%20Pakuhaji%20Highland%20Eco%20Resort%2C%20Ngamprah%2C%20Kabupaten%20Bandung%20Barat%2C%20Jawa%20Barat%2040552">Simpan ke Kalender</a>
   </div>
 
+  <!-- INFO TAMU -->
+  <div class="bagian muncul">
+    <h2>Info untuk Tamu</h2>
+    <div class="garis"></div>
+    <h3>Dress Code</h3>
+    <p>Kami akan senang jika Anda mengenakan nuansa warna berikut.</p>
+    <div class="warna">
+      <span><i style="background: #d4c2a8"></i>Champagne</span>
+      <span><i style="background: #5f1c25"></i>Deep Burgundy</span>
+      <span><i style="background: #722036"></i>Crimson</span>
+      <span><i style="background: #cc9ca3"></i>Dusty Rose</span>
+      <span><i style="background: #4a5237"></i>Olive Green</span>
+      <span><i style="background: #fbf9f4"></i>Off White</span>
+    </div>
+    <div class="info"><b>Parkir</b>Tamu dapat diturunkan di bawah, lalu mobil diparkir di area atas.</div>
+    <div class="info"><b>Alas kaki</b>Jalan menuju lokasi cukup terjal. Sebaiknya hindari sepatu hak runcing.</div>
+    <div class="info"><b>Pakaian hangat</b>Resepsi berlangsung malam hari di dataran tinggi. Ada baiknya membawa jaket atau luaran.</div>
+  </div>
+
   <!-- GALERI -->
   <div class="bagian muncul">
     <h2>Galeri Kami</h2>
@@ -489,9 +547,16 @@
     <h2>Ucapan & Doa</h2>
     <div class="garis"></div>
     <input id="isiNama" maxlength="60" placeholder="Nama Anda" aria-label="Nama Anda">
-    <select id="isiHadir" aria-label="Kehadiran">
+    <select id="isiHadir" aria-label="Kehadiran" onchange="aturJumlah()">
       <option>Hadir</option>
       <option>Tidak bisa hadir</option>
+    </select>
+    <select id="isiJumlah" aria-label="Jumlah tamu yang hadir">
+      <option value="1">Datang 1 orang</option>
+      <option value="2">Datang 2 orang</option>
+      <option value="3">Datang 3 orang</option>
+      <option value="4">Datang 4 orang</option>
+      <option value="5">Datang 5 orang</option>
     </select>
     <textarea id="isiUcapan" rows="4" maxlength="500" placeholder="Tulis ucapan dan doa" aria-label="Ucapan dan doa"></textarea>
     <button id="tombolKirim" onclick="kirimUcapan()">Kirim Ucapan</button>
@@ -670,13 +735,23 @@
     }
   }
 
+  // Isian jumlah tamu hanya muncul kalau tamu hadir
+  function aturJumlah() {
+    const hadir = document.getElementById("isiHadir").value === "Hadir";
+    document.getElementById("isiJumlah").style.display = hadir ? "block" : "none";
+  }
+
   // Kirim ucapan ke Google Sheets
   async function kirimUcapan() {
     const status = document.getElementById("status");
     const tombol = document.getElementById("tombolKirim");
+    let hadir = document.getElementById("isiHadir").value;
+    if (hadir === "Hadir") {
+      hadir += " (" + document.getElementById("isiJumlah").value + " orang)";
+    }
     const data = {
       nama: document.getElementById("isiNama").value.trim(),
-      hadir: document.getElementById("isiHadir").value,
+      hadir: hadir,
       ucapan: document.getElementById("isiUcapan").value.trim()
     };
 

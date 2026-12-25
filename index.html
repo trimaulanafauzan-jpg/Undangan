@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 19: batik, foto besar, warna bergantian -->
+<!-- versi 20: halaman utama dengan tanggal -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -171,6 +171,8 @@
     box-shadow: 0 3px 6px rgba(50,15,15,.4), inset 0 0 0 5px rgba(255,255,255,.09);
     color: #f8e6dc; font: 18px/1 var(--huruf); white-space: nowrap;
   }
+  #amplop { transition: transform 0.7s ease-in; }
+  #pembuka.tutup #amplop { transform: scale(1.5); }
   @keyframes ayun { 50% { transform: translateY(-6px); } }
 
   /* Urutan saat dibuka: segel lepas, tutup terbuka, foto keluar */
@@ -235,10 +237,41 @@
     position: relative;
     padding: 56px var(--sisi);
   }
+  /* HALAMAN UTAMA: yang pertama terlihat setelah amplop terbuka */
   #sampul {
+    position: relative;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    min-height: max(580px, 100vh); min-height: max(580px, 100svh);
+    padding: 24px 24px 70px;
     overflow: hidden;
-    padding: 90px 24px 40px;
+    background: var(--merah) var(--batik-terang);
+    color: var(--krem);
   }
+  #sampul .latar { position: absolute; inset: 0 0 auto 0; height: 70%; overflow: hidden; }
+  #sampul .latar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; }
+  #sampul .latar::after {
+    content: ""; position: absolute; inset: 0 0 -1px;
+    background: linear-gradient(to bottom, rgba(142,47,60,0) 56%, rgba(142,47,60,.8) 82%, var(--merah) 99%);
+  }
+  #sampul .isi { position: relative; }
+  #sampul h1 { color: white; margin: 2px 0 12px; }
+  #sampul p { margin: 0; }
+  .tanggal { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 12px; }
+  .tanggal span { width: 92px; padding: 7px 0; border: solid #e2c79a; border-width: 1px 0; line-height: 1.5; }
+  .tanggal b { font-size: 54px; font-weight: 400; line-height: 1; font-variant-numeric: lining-nums; }
+  #keLagu { display: none; margin-top: 10px; color: white; font-weight: 600; text-underline-offset: 4px; }
+  body:not(.terkunci) #sampul .isi > * { animation: naik 0.9s both; }
+  body:not(.terkunci) #sampul .isi > :nth-child(2) { animation-delay: 0.25s; }
+  body:not(.terkunci) #sampul .isi > :nth-child(3) { animation-delay: 0.5s; }
+  body:not(.terkunci) #sampul .isi > :nth-child(n+4) { animation-delay: 0.75s; }
+  @keyframes naik { from { opacity: 0; transform: translateY(22px); } }
+  @media (min-aspect-ratio: 1/1) {
+    #sampul { justify-content: center; padding: 24px 24px 60px 50%; }
+    #sampul .latar { inset: 0 50% 0 0; height: 100%; }
+    #sampul .latar::after { display: none; }
+    #sampul h1 { font-size: clamp(36px, 5vw, 72px); }
+  }
+  #salam { overflow: hidden; padding-top: 150px; padding-bottom: 40px; }
   .foto {
     display: block;
     width: 290px;
@@ -478,8 +511,11 @@
   #lagu {
     max-width: 440px;
     height: 80px;
-    margin: 20px auto 0;
+    margin: 24px auto 0;
+    opacity: 0;
+    transition: opacity 0.6s;
   }
+  #lagu.siap { opacity: 1; }
   #lagu iframe { width: 100%; height: 80px; border: 0; border-radius: 12px; display: block; }
 
   /* TOMBOL MUSIK */
@@ -531,10 +567,10 @@
     .daun { width: 95px; height: 220px; }
     .kiri-atas, .kanan-atas { top: -50px; }
     .kiri-bawah, .kanan-bawah { bottom: -50px; }
-    #sampul { padding-top: 160px; }
     #penutup { padding-bottom: 170px; }
   }
   @media (prefers-reduced-motion: reduce) {
+    body:not(.terkunci) #sampul .isi > * { animation: none; }
     .muncul, .pita.muncul > *, #pembuka, button, .tombol { transition: none; }
   }
 </style>
@@ -599,18 +635,27 @@
 <!-- ISI UNDANGAN -->
 <div id="isi" inert>
 
-  <div class="bagian" id="sampul">
+  <!-- HALAMAN UTAMA -->
+  <div id="sampul">
+    <div class="latar"><img src="galeri-1-2.jpg" alt="Foto Aurel dan Fauzan"></div>
+    <div class="isi">
+      <p>Kami akan menikah</p>
+      <h1>Aurel & Fauzan</h1>
+      <div class="tanggal"><span>Sabtu</span><b>13</b><span>Maret 2027</span></div>
+      <p>Pakuhaji, Bandung Barat</p>
+      <p><a id="keLagu" href="#ajakan">&#9834; Ke lagu kami</a></p>
+    </div>
+  </div>
+
+  <!-- SALAM DAN LAGU -->
+  <div class="bagian pita pita-krem muncul" id="salam">
     <svg class="daun kiri-atas" aria-hidden="true"><use href="#daun"/></svg>
     <svg class="daun kanan-atas" aria-hidden="true"><use href="#daun"/></svg>
-    <div class="muncul">
-      <p>Undangan Pernikahan</p>
-      <h1>Aurel & Fauzan</h1>
-      <p id="ajakan">Ketuk &#9654;&#xFE0E; untuk memutar lagu kami</p>
-      <div id="lagu"></div>
-      <img class="foto" src="foto-utama-2.jpg" alt="Foto Aurel dan Fauzan">
-      <p class="salam">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
-      <p>Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari bahagia kami.</p>
-    </div>
+    <p class="salam">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+    <p>Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari bahagia kami.</p>
+    <p id="ajakan">Ketuk &#9654;&#xFE0E; untuk memutar lagu kami</p>
+    <div id="lagu"></div>
+    <img class="foto" src="foto-utama-2.jpg" alt="Foto Aurel dan Fauzan" loading="lazy">
   </div>
 
   <!-- AYAT DAN KALIMAT KAMI -->
@@ -828,7 +873,11 @@
       pemutar = kontrol;
       kontrol.addListener("ready", function () {
         pemutarSiap = true;
-        if (sudahDibuka && !laguJalan) kontrol.play();
+        document.getElementById("lagu").classList.add("siap");
+        if (sudahDibuka && !laguJalan) {
+          kontrol.play();
+          setTimeout(tampilkanAjakan, 2500);
+        }
       });
       kontrol.addListener("playback_update", function (e) {
         const berhenti = e.data.isPaused;
@@ -836,6 +885,7 @@
           laguJalan = true;
           tombolMusik.style.display = "block";
           document.getElementById("ajakan").style.display = "none";
+          document.getElementById("keLagu").style.display = "none";
         }
         tombolMusik.classList.toggle("mati", berhenti);
         tombolMusik.setAttribute("aria-label", berhenti ? "Nyalakan musik" : "Matikan musik");
@@ -853,15 +903,24 @@
     // Kalau HP menolak memutar otomatis, tampilkan ajakan kecil
     setTimeout(function () {
       if (laguJalan) return;
-      document.getElementById("ajakan").style.display = "block";
+      if (pemutarSiap) tampilkanAjakan();
       if (!alatSpotify) {
         const kartu = document.createElement("iframe");
         kartu.src = "https://open.spotify.com/embed/track/" + idLagu;
         kartu.title = "Spotify: Wals Akhir Zaman";
         kartu.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+        kartu.onload = function () {
+          document.getElementById("lagu").classList.add("siap");
+          tampilkanAjakan();
+        };
         document.getElementById("lagu").replaceChildren(kartu);
       }
     }, 3500);
+  }
+  function tampilkanAjakan() {
+    if (laguJalan) return;
+    document.getElementById("ajakan").style.display = "block";
+    document.getElementById("keLagu").style.display = "inline-block";
   }
 
   function gantiMusik() {

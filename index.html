@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 10: galeri foto -->
+<!-- versi 11: tema merah -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -14,7 +14,8 @@
     --hijau-muda: #a5ad7c;
     --daun-gelap: #8c9560;
     --krem: #f6f3ea;
-    --emas: #8f6c2f;
+    --merah: #8e2f3c;
+    --merah-buah: #c4515c;
     --teks: #45452f;
   }
 
@@ -46,12 +47,14 @@
     margin: 0 0 20px;
   }
   h3 {
-    color: var(--emas);
+    color: var(--merah);
     font-size: 20px;
     font-weight: 600;
     margin: 0 0 8px;
   }
   p { margin: 0 0 12px; }
+
+  .garis { width: 64px; height: 3px; margin: -8px auto 24px; border-radius: 3px; background: var(--merah); }
 
   /* TOMBOL */
   button, .tombol {
@@ -102,7 +105,7 @@
   #pembuka.tutup { position: fixed; inset: 0; z-index: 20; opacity: 0; }
   #pembuka h1 { color: white; }
   #pembuka .daun { color: var(--daun-gelap); }
-  #pembuka button { background: var(--krem); color: var(--hijau); }
+  #pembuka button { background: var(--krem); color: var(--merah); font-weight: 600; }
   #tamu {
     font-size: 24px;
     font-weight: 600;
@@ -143,7 +146,7 @@
     flex: 1;
     max-width: 90px;
     padding: 14px 4px;
-    background: var(--hijau);
+    background: var(--merah);
     color: white;
     border-radius: 14px;
     font-size: 14px;
@@ -169,6 +172,7 @@
   }
   .kartu-acara p { margin: 0; }
   .kartu-acara .jam { font-size: 24px; color: var(--hijau); }
+  .kartu-acara { border-top: 5px solid var(--merah); }
 
   /* AYAT DAN KALIMAT KAMI */
   .arab {
@@ -178,7 +182,7 @@
     line-height: 2;
     margin: 0 0 16px;
   }
-  .sumber { color: var(--emas); font-weight: 600; }
+  .sumber { color: var(--merah); font-weight: 600; }
   .kalimat {
     max-width: 480px;
     margin: 36px auto 0;
@@ -196,7 +200,7 @@
   }
   .mempelai p { margin: 0 0 4px; }
   .dan {
-    color: var(--emas);
+    color: var(--merah);
     font-family: "Great Vibes", cursive;
     font-size: 48px;
     line-height: 1;
@@ -205,11 +209,11 @@
 
   .foto-profil {
     display: block;
-    width: 170px;
+    width: 200px;
     aspect-ratio: 4 / 5;
     object-fit: cover;
     margin: 0 auto 20px;
-    border-radius: 85px;
+    border-radius: 100px;
     border: 5px solid white;
     outline: 1px solid var(--hijau-muda);
   }
@@ -353,6 +357,10 @@
       <path d="M0 0 C8 -15 34 -18 54 -4 C38 10 12 12 0 0Z" transform="translate(66 60) scale(-1 1) rotate(-55) scale(.72)"/>
       <path d="M0 0 C8 -15 34 -18 54 -4 C38 10 12 12 0 0Z" transform="translate(65 42) rotate(-88) scale(.7)"/>
     </g>
+    <g fill="var(--merah-buah)">
+      <circle cx="42" cy="272" r="6"/><circle cx="90" cy="206" r="6"/><circle cx="40" cy="186" r="6"/>
+      <circle cx="93" cy="146" r="5.5"/><circle cx="42" cy="122" r="5"/><circle cx="86" cy="88" r="4.5"/>
+    </g>
   </symbol>
 </svg>
 
@@ -382,7 +390,7 @@
       <p>Undangan Pernikahan</p>
       <h1>Aurel & Fauzan</h1>
       <div id="lagu"></div>
-      <img class="foto" src="foto-utama.jpg" alt="Foto Aurel dan Fauzan">
+      <img class="foto" src="foto-utama-2.jpg" alt="Foto Aurel dan Fauzan">
       <p>Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari bahagia kami.</p>
     </div>
   </div>
@@ -398,14 +406,14 @@
   <!-- PROFIL MEMPELAI -->
   <div class="bagian muncul">
     <div class="mempelai">
-      <img class="foto-profil" src="aurel.jpg" alt="Foto Aurel" loading="lazy">
+      <img class="foto-profil" src="aurel-2.jpg" alt="Foto Aurel" loading="lazy">
       <p class="nama-lengkap">Aurellien Dheazahra Sandra, S.Psi.</p>
       <p>Anak pertama dari empat bersaudara</p>
       <p>Putri dari Bapak Welex Sandra<br>dan Ibu Yenny Anggraeni</p>
     </div>
     <p class="dan">&amp;</p>
     <div class="mempelai">
-      <img class="foto-profil" src="fauzan.jpg" alt="Foto Fauzan" loading="lazy">
+      <img class="foto-profil" src="fauzan-2.jpg" alt="Foto Fauzan" loading="lazy">
       <p class="nama-lengkap">Moch Fauzan Tri Maulana</p>
       <p>Anak ketiga dari tiga bersaudara</p>
       <p>Putra dari Alm. Bapak Moch Rachmat<br>dan Ibu Ai Rachmat</p>
@@ -414,11 +422,13 @@
 
   <div class="bagian muncul">
     <h2>Menuju Hari Bahagia</h2>
+    <div class="garis"></div>
     <div id="hitung"></div>
   </div>
 
   <div class="bagian muncul">
     <h2>Waktu & Tempat</h2>
+    <div class="garis"></div>
     <div class="acara">
       <div class="kartu-acara">
         <h3>Akad Nikah</h3>
@@ -439,11 +449,12 @@
   <!-- GALERI -->
   <div class="bagian muncul">
     <h2>Galeri Kami</h2>
+    <div class="garis"></div>
     <div class="galeri">
-      <button onclick="bukaFoto('galeri-1.jpg')" aria-label="Perbesar foto 1"><img src="galeri-1.jpg" alt="Foto prewedding Aurel dan Fauzan 1" loading="lazy"></button>
-      <button onclick="bukaFoto('galeri-2.jpg')" aria-label="Perbesar foto 2"><img src="galeri-2.jpg" alt="Foto prewedding Aurel dan Fauzan 2" loading="lazy"></button>
-      <button onclick="bukaFoto('galeri-3.jpg')" aria-label="Perbesar foto 3"><img src="galeri-3.jpg" alt="Foto prewedding Aurel dan Fauzan 3" loading="lazy"></button>
-      <button onclick="bukaFoto('galeri-4.jpg')" aria-label="Perbesar foto 4"><img src="galeri-4.jpg" alt="Foto prewedding Aurel dan Fauzan 4" loading="lazy"></button>
+      <button onclick="bukaFoto('galeri-1-2.jpg')" aria-label="Perbesar foto 1"><img src="galeri-1-2.jpg" alt="Foto prewedding Aurel dan Fauzan 1" loading="lazy"></button>
+      <button onclick="bukaFoto('galeri-2-2.jpg')" aria-label="Perbesar foto 2"><img src="galeri-2-2.jpg" alt="Foto prewedding Aurel dan Fauzan 2" loading="lazy"></button>
+      <button onclick="bukaFoto('galeri-3-2.jpg')" aria-label="Perbesar foto 3"><img src="galeri-3-2.jpg" alt="Foto prewedding Aurel dan Fauzan 3" loading="lazy"></button>
+      <button onclick="bukaFoto('galeri-4-2.jpg')" aria-label="Perbesar foto 4"><img src="galeri-4-2.jpg" alt="Foto prewedding Aurel dan Fauzan 4" loading="lazy"></button>
     </div>
     <p class="kredit">Foto oleh Studio Prewed</p>
   </div>
@@ -454,6 +465,7 @@
 
   <div class="bagian muncul">
     <h2>Ucapan & Doa</h2>
+    <div class="garis"></div>
     <input id="isiNama" maxlength="60" placeholder="Nama Anda" aria-label="Nama Anda">
     <select id="isiHadir" aria-label="Kehadiran">
       <option>Hadir</option>

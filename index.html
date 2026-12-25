@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 9: Al-Baqarah 187 -->
+<!-- versi 10: galeri foto -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -203,6 +203,47 @@
     margin: 28px 0;
   }
 
+  .foto-profil {
+    display: block;
+    width: 170px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    margin: 0 auto 20px;
+    border-radius: 85px;
+    border: 5px solid white;
+    outline: 1px solid var(--hijau-muda);
+  }
+
+  /* GALERI */
+  .galeri {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    max-width: 560px;
+    margin: 0 auto 14px;
+  }
+  .galeri button {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border-radius: 16px;
+    overflow: hidden;
+    line-height: 0;
+  }
+  .galeri img { width: 100%; aspect-ratio: 5 / 7; object-fit: cover; }
+  .kredit { font-size: 14px; }
+  #fotoBesar {
+    margin: auto;
+    padding: 0;
+    border: none;
+    background: none;
+    max-width: 94vw;
+    max-height: 94vh;
+  }
+  #fotoBesar::backdrop { background: rgba(30, 34, 16, 0.88); }
+  #fotoBesar img { display: block; max-width: 94vw; max-height: 86vh; border-radius: 12px; }
+  #fotoBesar button { margin: 12px auto 0; display: block; padding: 10px 26px; background: var(--krem); color: var(--hijau); }
+
   /* UCAPAN */
   input, select, textarea {
     display: block;
@@ -341,7 +382,7 @@
       <p>Undangan Pernikahan</p>
       <h1>Aurel & Fauzan</h1>
       <div id="lagu"></div>
-      <img class="foto" src="foto-ringan.jpg" alt="Foto Aurel dan Fauzan">
+      <img class="foto" src="foto-utama.jpg" alt="Foto Aurel dan Fauzan">
       <p>Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari bahagia kami.</p>
     </div>
   </div>
@@ -357,12 +398,14 @@
   <!-- PROFIL MEMPELAI -->
   <div class="bagian muncul">
     <div class="mempelai">
+      <img class="foto-profil" src="aurel.jpg" alt="Foto Aurel" loading="lazy">
       <p class="nama-lengkap">Aurellien Dheazahra Sandra, S.Psi.</p>
       <p>Anak pertama dari empat bersaudara</p>
       <p>Putri dari Bapak Welex Sandra<br>dan Ibu Yenny Anggraeni</p>
     </div>
     <p class="dan">&amp;</p>
     <div class="mempelai">
+      <img class="foto-profil" src="fauzan.jpg" alt="Foto Fauzan" loading="lazy">
       <p class="nama-lengkap">Moch Fauzan Tri Maulana</p>
       <p>Anak ketiga dari tiga bersaudara</p>
       <p>Putra dari Alm. Bapak Moch Rachmat<br>dan Ibu Ai Rachmat</p>
@@ -392,6 +435,22 @@
     <p>Temu Space dan Pakuhaji Highland Eco Resort<br>Ngamprah, Kabupaten Bandung Barat, Jawa Barat 40552</p>
     <a class="tombol" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Pakuhaji+Highland+Eco+Resort+Ngamprah">Buka Google Maps</a>
   </div>
+
+  <!-- GALERI -->
+  <div class="bagian muncul">
+    <h2>Galeri Kami</h2>
+    <div class="galeri">
+      <button onclick="bukaFoto('galeri-1.jpg')" aria-label="Perbesar foto 1"><img src="galeri-1.jpg" alt="Foto prewedding Aurel dan Fauzan 1" loading="lazy"></button>
+      <button onclick="bukaFoto('galeri-2.jpg')" aria-label="Perbesar foto 2"><img src="galeri-2.jpg" alt="Foto prewedding Aurel dan Fauzan 2" loading="lazy"></button>
+      <button onclick="bukaFoto('galeri-3.jpg')" aria-label="Perbesar foto 3"><img src="galeri-3.jpg" alt="Foto prewedding Aurel dan Fauzan 3" loading="lazy"></button>
+      <button onclick="bukaFoto('galeri-4.jpg')" aria-label="Perbesar foto 4"><img src="galeri-4.jpg" alt="Foto prewedding Aurel dan Fauzan 4" loading="lazy"></button>
+    </div>
+    <p class="kredit">Foto oleh Studio Prewed</p>
+  </div>
+  <dialog id="fotoBesar" onclick="this.close()">
+    <img alt="Foto prewedding Aurel dan Fauzan">
+    <button>Tutup</button>
+  </dialog>
 
   <div class="bagian muncul">
     <h2>Ucapan & Doa</h2>
@@ -516,6 +575,13 @@
     clearTimeout(jedaUlang);
     jedaUlang = null;
     pemutar.togglePlay();
+  }
+
+  // Galeri: perbesar foto saat ditekan
+  function bukaFoto(nama) {
+    const kotak = document.getElementById("fotoBesar");
+    kotak.querySelector("img").src = nama;
+    kotak.showModal();
   }
 
   // Munculkan tiap bagian saat terlihat di layar

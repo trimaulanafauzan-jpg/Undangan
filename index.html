@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 16: font baru dan gelar -->
+<!-- versi 17: sampul foto, salam, kelopak -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -15,6 +15,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="galeri-1-2.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Parisienne&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 
 <style>
@@ -131,6 +132,59 @@
     #pembuka .daun { width: 60px; height: 138px; }
     #pembuka .kiri-atas, #pembuka .kanan-atas { top: -30px; }
     #pembuka .kiri-bawah, #pembuka .kanan-bawah { bottom: -30px; }
+  }
+
+  /* FOTO SAMPUL */
+  #fotoSampul { position: absolute !important; inset: 0 0 auto 0; height: 66%; z-index: 0 !important; overflow: hidden; }
+  #fotoSampul img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: 50% 38%;
+    animation: gerakPelan 16s ease-in-out infinite alternate;
+  }
+  #fotoSampul::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(90,99,50,0) 58%, rgba(90,99,50,.8) 84%, var(--hijau) 99%);
+  }
+  @keyframes gerakPelan { from { transform: scale(1); } to { transform: scale(1.09); } }
+  #pembuka { justify-content: flex-end; padding-bottom: clamp(28px, 8vh, 80px); }
+  #pembuka p { margin-bottom: 6px; }
+  #pembuka #tamu { margin-bottom: 8px; }
+
+  /* Layar lebar (laptop): foto di kanan, tulisan di kiri */
+  @media (min-aspect-ratio: 1/1) {
+    #pembuka { justify-content: center; padding: 24px 54% 24px 4%; }
+    #pembuka h1 { font-size: clamp(32px, 5vw, 72px); }
+    #fotoSampul { left: 50%; height: 100%; }
+    #fotoSampul::after { background: none; }
+  }
+
+  /* KELOPAK BUNGA */
+  #kelopak { position: fixed; inset: 0; z-index: 15; overflow: hidden; pointer-events: none; }
+  #kelopak i {
+    position: absolute; top: -30px;
+    border-radius: 85% 0 85% 15%;
+    opacity: 0;
+    animation: jatuh linear both;
+  }
+  @keyframes jatuh {
+    0%   { transform: translate(0, 0) rotate(0); opacity: 0; }
+    8%   { opacity: .8; }
+    35%  { transform: translate(34px, 38vh) rotate(150deg) rotateY(50deg); }
+    68%  { transform: translate(-22px, 74vh) rotate(290deg) rotateY(120deg); }
+    88%  { opacity: .8; }
+    100% { transform: translate(24px, 108vh) rotate(420deg) rotateY(180deg); opacity: 0; }
+  }
+  .salam { color: var(--merah); font-style: italic; }
+  #penutup .salam { color: var(--krem); }
+  @media (max-height: 640px) {
+    #pembuka { padding-bottom: 20px; }
+    #pembuka h1 { margin: 4px 0; }
+    #tamu { font-size: 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #fotoSampul img { animation: none; }
+    #kelopak { display: none; }
   }
 
   /* ISI UNDANGAN */
@@ -417,13 +471,10 @@
 
 <!-- HALAMAN PEMBUKA -->
 <div id="pembuka">
-  <svg class="daun kiri-atas" aria-hidden="true"><use href="#daun"/></svg>
-  <svg class="daun kanan-atas" aria-hidden="true"><use href="#daun"/></svg>
-  <svg class="daun kiri-bawah" aria-hidden="true"><use href="#daun"/></svg>
-  <svg class="daun kanan-bawah" aria-hidden="true"><use href="#daun"/></svg>
+  <div id="fotoSampul"><img src="galeri-1-2.jpg" alt=""></div>
   <p>Undangan Pernikahan</p>
   <h1>Aurel & Fauzan</h1>
-  <p style="margin-top: 28px">Kepada Yth.</p>
+  <p style="margin-top: 14px">Kepada Yth.</p>
   <p id="tamu">Tamu Undangan</p>
   <button onclick="bukaUndangan()">Buka Undangan</button>
 </div>
@@ -443,6 +494,7 @@
       <p id="ajakan">Ketuk &#9654;&#xFE0E; untuk memutar lagu kami</p>
       <div id="lagu"></div>
       <img class="foto" src="foto-utama-2.jpg" alt="Foto Aurel dan Fauzan">
+      <p class="salam">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
       <p>Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari bahagia kami.</p>
     </div>
   </div>
@@ -569,7 +621,8 @@
     <svg class="daun kanan-bawah" aria-hidden="true"><use href="#daun"/></svg>
     <div class="muncul">
       <p>Kehadiran dan doa restu Anda sangat berarti bagi kami.</p>
-      <p>Terima kasih,</p>
+      <p>Terima kasih.</p>
+      <p class="salam">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
       <h1>Aurel & Fauzan</h1>
     </div>
   </div>
@@ -591,12 +644,34 @@
     const pembuka = document.getElementById("pembuka");
     pembuka.classList.add("tutup");
     putarLagu();
+    taburKelopak();
     document.getElementById("isi").inert = false;
     document.body.classList.remove("terkunci");
     window.scrollTo(0, 0);
     setTimeout(function () {
       pembuka.style.display = "none";
     }, 700);
+  }
+
+  // Kelopak bunga jatuh pelan sebentar, lalu hilang sendiri
+  function taburKelopak() {
+    const wadah = document.createElement("div");
+    wadah.id = "kelopak";
+    wadah.setAttribute("aria-hidden", "true");
+    const warna = ["#c4515c", "#8e2f3c", "#e6b9b3", "#ecdcbc"];
+    for (let i = 0; i < 22; i++) {
+      const k = document.createElement("i");
+      const besar = 9 + Math.random() * 8;
+      k.style.left = Math.random() * 96 + "%";
+      k.style.width = besar + "px";
+      k.style.height = besar * 1.2 + "px";
+      k.style.background = warna[i % 4];
+      k.style.animationDuration = 8 + Math.random() * 5 + "s";
+      k.style.animationDelay = Math.random() * 9 + "s";
+      wadah.append(k);
+    }
+    document.body.append(wadah);
+    setTimeout(function () { wadah.remove(); }, 23000);
   }
 
   // LAGU: untuk mengganti lagu, ganti kode lagu Spotify di bawah ini

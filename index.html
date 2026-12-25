@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 18: amplop -->
+<!-- versi 19: batik, foto besar, warna bergantian -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -29,12 +29,16 @@
     --merah: #8e2f3c;
     --merah-buah: #c4515c;
     --teks: #45452f;
+    --pasir: #ebe2cf;
+    --batik: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2256%22 height=%2256%22 viewBox=%220 0 56 56%22%3E%3Cg fill=%22none%22 stroke=%22%238c7a48%22 stroke-opacity=%220.17%22%3E%3Cellipse cx=%2214%22 cy=%2214%22 rx=%2215%22 ry=%227.5%22 transform=%22rotate%2845 14 14%29%22/%3E%3Ccircle cx=%2218%22 cy=%2218%22 r=%221.3%22/%3E%3Ccircle cx=%2210%22 cy=%2210%22 r=%221.3%22/%3E%3Cellipse cx=%2242%22 cy=%2214%22 rx=%2215%22 ry=%227.5%22 transform=%22rotate%28-45 42 14%29%22/%3E%3Ccircle cx=%2246%22 cy=%2210%22 r=%221.3%22/%3E%3Ccircle cx=%2238%22 cy=%2218%22 r=%221.3%22/%3E%3Cellipse cx=%2214%22 cy=%2242%22 rx=%2215%22 ry=%227.5%22 transform=%22rotate%28-45 14 42%29%22/%3E%3Ccircle cx=%2218%22 cy=%2238%22 r=%221.3%22/%3E%3Ccircle cx=%2210%22 cy=%2246%22 r=%221.3%22/%3E%3Cellipse cx=%2242%22 cy=%2242%22 rx=%2215%22 ry=%227.5%22 transform=%22rotate%2845 42 42%29%22/%3E%3Ccircle cx=%2246%22 cy=%2246%22 r=%221.3%22/%3E%3Ccircle cx=%2238%22 cy=%2238%22 r=%221.3%22/%3E%3Cpath d=%22M28 24.5l3.5 3.5-3.5 3.5-3.5-3.5zM0-3.5L3.5 0 0 3.5zM56-3.5L52.5 0 56 3.5zM0 52.5L3.5 56 0 59.5zM56 52.5L52.5 56 56 59.5z%22/%3E%3C/g%3E%3C/svg%3E");
+    --batik-terang: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2256%22 height=%2256%22 viewBox=%220 0 56 56%22%3E%3Cg fill=%22none%22 stroke=%22%23ffffff%22 stroke-opacity=%220.11%22%3E%3Cellipse cx=%2214%22 cy=%2214%22 rx=%2215%22 ry=%227.5%22 transform=%22rotate%2845 14 14%29%22/%3E%3Ccircle cx=%2218%22 cy=%2218%22 r=%221.3%22/%3E%3Ccircle cx=%2210%22 cy=%2210%22 r=%221.3%22/%3E%3Cellipse cx=%2242%22 cy=%2214%22 rx=%2215%22 ry=%227.5%22 transform=%22rotate%28-45 42 14%29%22/%3E%3Ccircle cx=%2246%22 cy=%2210%22 r=%221.3%22/%3E%3Ccircle cx=%2238%22 cy=%2218%22 r=%221.3%22/%3E%3Cellipse cx=%2214%22 cy=%2242%22 rx=%2215%22 ry=%227.5%22 transform=%22rotate%28-45 14 42%29%22/%3E%3Ccircle cx=%2218%22 cy=%2238%22 r=%221.3%22/%3E%3Ccircle cx=%2210%22 cy=%2246%22 r=%221.3%22/%3E%3Cellipse cx=%2242%22 cy=%2242%22 rx=%2215%22 ry=%227.5%22 transform=%22rotate%2845 42 42%29%22/%3E%3Ccircle cx=%2246%22 cy=%2246%22 r=%221.3%22/%3E%3Ccircle cx=%2238%22 cy=%2238%22 r=%221.3%22/%3E%3Cpath d=%22M28 24.5l3.5 3.5-3.5 3.5-3.5-3.5zM0-3.5L3.5 0 0 3.5zM56-3.5L52.5 0 56 3.5zM0 52.5L3.5 56 0 59.5zM56 52.5L52.5 56 56 59.5z%22/%3E%3C/g%3E%3C/svg%3E");
+    --sisi: max(24px, calc(50vw - 356px));
   }
 
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: var(--krem);
+    background: var(--krem) var(--batik);
     color: var(--teks);
     font-family: "Lora", serif;
     font-size: 16px;
@@ -229,12 +233,9 @@
   /* ISI UNDANGAN */
   .bagian {
     position: relative;
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 50px 24px;
+    padding: 56px var(--sisi);
   }
   #sampul {
-    max-width: none;
     overflow: hidden;
     padding: 90px 24px 40px;
   }
@@ -248,6 +249,41 @@
     outline: 1px solid var(--hijau-muda);
   }
 
+  /* PITA WARNA: tiap bagian punya suasana sendiri */
+  .pita {
+    margin-top: -38px;
+    padding-top: 78px;
+    padding-bottom: 106px;
+    border-radius: 50% 50% 0 0 / 38px 38px 0 0;
+  }
+  .pita-pasir { background: var(--pasir) var(--batik); }
+  .pita-merah { background: var(--merah) var(--batik-terang); color: var(--krem); }
+  .pita-hijau { background: var(--hijau) var(--batik-terang); color: var(--krem); }
+  .pita-krem { background: var(--krem) var(--batik); }
+  .pita-merah h2, .pita-hijau h2, .pita-hijau > h3 { color: white; }
+  .pita-merah .garis, .pita-hijau .garis { background: #e2c79a; }
+  .pita-hijau .tombol { background: var(--krem); color: var(--hijau); font-weight: 600; }
+  .pita-hijau .garis-tepi { background: transparent; color: var(--krem); border-color: var(--krem); }
+
+  /* FOTO BESAR DENGAN KALIMAT KAMI */
+  .foto-besar { position: relative; height: 165vw; max-height: 92vh; min-height: 540px; overflow: hidden; background: #3b1a1d; color: white; }
+  .foto-besar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+  .foto-besar::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(59,26,29,0) 48%, rgba(59,26,29,.78) 72%, rgba(59,26,29,.95) 100%);
+  }
+  .foto-besar .kalimat {
+    position: absolute; z-index: 1; left: 0; right: 0; bottom: 74px;
+    max-width: 500px; margin: 0 auto; padding: 0 30px;
+    font-size: clamp(17px, 4.7vw, 22px); line-height: 1.65;
+  }
+  @media (min-aspect-ratio: 1/1) {
+    .foto-besar { height: 640px; max-height: none; }
+    .foto-besar img { width: 50%; object-position: 50% 25%; }
+    .foto-besar::after { display: none; }
+    .foto-besar .kalimat { left: 50%; bottom: auto; top: 50%; translate: 0 -50%; }
+  }
+
   /* HITUNG MUNDUR */
   #hitung {
     display: flex;
@@ -258,7 +294,8 @@
     flex: 1;
     max-width: 90px;
     padding: 14px 4px;
-    background: var(--merah);
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(226,199,154,.65);
     color: white;
     border-radius: 14px;
     font-size: 14px;
@@ -281,10 +318,11 @@
     background: white;
     border-radius: 18px;
     padding: 30px 20px;
+    color: var(--teks);
   }
   .kartu-acara p { margin: 0; }
   .kartu-acara .jam { font-size: 24px; color: var(--hijau); }
-  .kartu-acara { border-top: 5px solid var(--merah); }
+  .kartu-acara { background: var(--krem); box-shadow: 0 8px 20px rgba(30,34,16,.2); }
 
   /* AYAT DAN KALIMAT KAMI */
   .arab {
@@ -295,12 +333,7 @@
     margin: 0 0 16px;
   }
   .sumber { color: var(--merah); font-weight: 600; }
-  .kalimat {
-    max-width: 480px;
-    margin: 36px auto 0;
-    font-size: 18px;
-    font-style: italic;
-  }
+  .kalimat { font-style: italic; }
 
   /* PROFIL MEMPELAI */
   .nama-lengkap {
@@ -332,21 +365,38 @@
 
   /* GALERI */
   .galeri {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    max-width: 560px;
-    margin: 0 auto 14px;
+    display: flex;
+    gap: 14px;
+    margin: 0 calc(-1 * var(--sisi));
+    padding: 6px calc(50vw - min(38vw, 170px)) 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
+  .galeri::-webkit-scrollbar { display: none; }
   .galeri button {
+    flex: 0 0 min(76vw, 340px);
+    scroll-snap-align: center;
     margin: 0;
     padding: 0;
     background: none;
-    border-radius: 16px;
+    border: 6px solid white;
+    border-radius: 20px;
     overflow: hidden;
     line-height: 0;
+    box-shadow: 0 8px 18px rgba(60,45,20,.2);
+    opacity: .55;
+    transform: scale(.92);
+    transition: transform .4s, opacity .4s;
   }
+  .galeri button.aktif { opacity: 1; transform: none; }
   .galeri img { width: 100%; aspect-ratio: 5 / 7; object-fit: cover; }
+  .geser { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 14px; }
+  .geser button {
+    width: 44px; height: 44px; margin: 0; padding: 0 0 3px;
+    border-radius: 50%; background: var(--merah); font-size: 24px; line-height: 1;
+  }
+  .geser span { min-width: 44px; font-variant-numeric: tabular-nums; }
   .kredit { font-size: 14px; }
   #fotoBesar {
     margin: auto;
@@ -454,9 +504,10 @@
   #penutup {
     position: relative;
     overflow: hidden;
-    margin-top: 40px;
-    padding: 90px 24px;
-    background: var(--hijau);
+    margin-top: -38px;
+    border-radius: 50% 50% 0 0 / 38px 38px 0 0;
+    padding: 100px 24px 90px;
+    background: var(--hijau) var(--batik-terang);
     color: var(--krem);
   }
   #penutup h1 { color: white; }
@@ -470,6 +521,10 @@
     transition: opacity 0.8s, transform 0.8s;
   }
   .muncul.tampil { opacity: 1; transform: none; }
+  /* Pada pita warna, yang muncul perlahan hanya isinya */
+  .pita.muncul { opacity: 1; transform: none; }
+  .pita.muncul > * { opacity: 0; translate: 0 24px; transition: opacity 0.8s, translate 0.8s, transform 0.2s; }
+  .pita.muncul.tampil > * { opacity: 1; translate: none; }
 
   /* Daun lebih kecil di HP */
   @media (max-width: 600px) {
@@ -480,7 +535,7 @@
     #penutup { padding-bottom: 170px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .muncul, #pembuka, button, .tombol { transition: none; }
+    .muncul, .pita.muncul > *, #pembuka, button, .tombol { transition: none; }
   }
 </style>
 </head>
@@ -559,15 +614,20 @@
   </div>
 
   <!-- AYAT DAN KALIMAT KAMI -->
-  <div class="bagian muncul">
+  <div class="bagian muncul" style="padding-bottom: 76px">
     <p class="arab" lang="ar" dir="rtl">هُنَّ لِبَاسٌ لَّكُمْ وَاَنْتُمْ لِبَاسٌ لَّهُنَّ</p>
     <p>"Mereka adalah pakaian bagimu, dan kamu adalah pakaian bagi mereka."</p>
     <p class="sumber">QS. Al-Baqarah: 187</p>
-    <p class="kalimat">Kami tidak menunggu sempurna untuk melangkah. Kami memilih melangkah bersama, dan saling menyempurnakan di sepanjang jalan.</p>
+  </div>
+
+  <!-- FOTO BESAR -->
+  <div class="foto-besar">
+    <img src="galeri-2-2.jpg" alt="Aurel dan Fauzan" loading="lazy">
+    <p class="kalimat muncul">Kami tidak menunggu sempurna untuk melangkah. Kami memilih melangkah bersama, dan saling menyempurnakan di sepanjang jalan.</p>
   </div>
 
   <!-- PROFIL MEMPELAI -->
-  <div class="bagian muncul">
+  <div class="bagian pita pita-krem muncul">
     <div class="mempelai">
       <img class="foto-profil" src="aurel-2.jpg" alt="Foto Aurel" loading="lazy">
       <p class="nama-lengkap">Aurellien Dheazahra Sandra, S.Psi.</p>
@@ -584,19 +644,19 @@
   </div>
 
   <!-- CERITA -->
-  <div class="bagian muncul">
+  <div class="bagian pita pita-pasir muncul">
     <h2>Cerita Kami</h2>
     <div class="garis"></div>
     <p class="cerita">Kami tidak pernah tahu pasti kapan rasa ini mulai tumbuh. Hanya dua orang yang dipertemukan dalam keseharian yang sama, lalu perlahan terbiasa untuk saling ada. Kami tidak selalu sejalan, tetapi lima kali musim berganti, kami selalu menemukan alasan untuk kembali pada orang yang sama. Kini, dengan restu keluarga, kami melangkah dalam ikatan yang lebih mulia. Semoga kami tetap menjadi dua insan yang tak lelah saling memilih, menuliskan kisah seumur hidup dengan nama yang sama di setiap lembarannya.</p>
   </div>
 
-  <div class="bagian muncul">
+  <div class="bagian pita pita-merah muncul">
     <h2>Menuju Hari Bahagia</h2>
     <div class="garis"></div>
     <div id="hitung"></div>
   </div>
 
-  <div class="bagian muncul">
+  <div class="bagian pita pita-hijau muncul">
     <h2>Waktu & Tempat</h2>
     <div class="garis"></div>
     <div class="acara">
@@ -619,7 +679,7 @@
   </div>
 
   <!-- INFO TAMU -->
-  <div class="bagian muncul">
+  <div class="bagian pita pita-krem muncul">
     <h2>Info untuk Tamu</h2>
     <div class="garis"></div>
     <h3>Dress Code</h3>
@@ -638,7 +698,7 @@
   </div>
 
   <!-- GALERI -->
-  <div class="bagian muncul">
+  <div class="bagian pita pita-pasir muncul">
     <h2>Galeri Kami</h2>
     <div class="garis"></div>
     <div class="galeri">
@@ -647,6 +707,11 @@
       <button onclick="bukaFoto('galeri-3-2.jpg')" aria-label="Perbesar foto 3"><img src="galeri-3-2.jpg" alt="Foto prewedding Aurel dan Fauzan 3" loading="lazy"></button>
       <button onclick="bukaFoto('galeri-4-2.jpg')" aria-label="Perbesar foto 4"><img src="galeri-4-2.jpg" alt="Foto prewedding Aurel dan Fauzan 4" loading="lazy"></button>
     </div>
+    <div class="geser">
+      <button onclick="geserFoto(-1)" aria-label="Foto sebelumnya">&lsaquo;</button>
+      <span id="nomorFoto">1 / 4</span>
+      <button onclick="geserFoto(1)" aria-label="Foto berikutnya">&rsaquo;</button>
+    </div>
     <p class="kredit">Foto oleh Studio Prewed</p>
   </div>
   <dialog id="fotoBesar" onclick="this.close()">
@@ -654,7 +719,7 @@
     <button>Tutup</button>
   </dialog>
 
-  <div class="bagian muncul">
+  <div class="bagian pita pita-krem muncul">
     <h2>Ucapan & Doa</h2>
     <div class="garis"></div>
     <input id="isiNama" maxlength="60" placeholder="Nama Anda" aria-label="Nama Anda">
@@ -817,6 +882,24 @@
     kotak.querySelector("img").src = nama;
     kotak.showModal();
   }
+
+  // Galeri geser: tandai foto yang sedang di tengah
+  const galeri = document.querySelector(".galeri");
+  const fotoGaleri = [...galeri.children];
+  let fotoAktif = 0;
+  function tandaiFoto() {
+    const lebar = fotoGaleri[1].offsetLeft - fotoGaleri[0].offsetLeft;
+    fotoAktif = Math.min(fotoGaleri.length - 1, Math.max(0, Math.round(galeri.scrollLeft / lebar)));
+    fotoGaleri.forEach((f, i) => f.classList.toggle("aktif", i === fotoAktif));
+    document.getElementById("nomorFoto").textContent = (fotoAktif + 1) + " / " + fotoGaleri.length;
+  }
+  function geserFoto(arah) {
+    const lebar = fotoGaleri[1].offsetLeft - fotoGaleri[0].offsetLeft;
+    const tujuan = (fotoAktif + arah + fotoGaleri.length) % fotoGaleri.length;
+    galeri.scrollTo({ left: tujuan * lebar, behavior: "smooth" });
+  }
+  galeri.addEventListener("scroll", tandaiFoto, { passive: true });
+  tandaiFoto();
 
   // Munculkan tiap bagian saat terlihat di layar
   const pengamat = new IntersectionObserver(function (daftar) {

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 22: bunga dan penutup foto -->
+<!-- versi 23: nama, foto dan judul lebih besar -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -30,6 +30,8 @@
     --merah-buah: #c4515c;
     --teks: #45452f;
     --pasir: #ebe2cf;
+    --emas: #b08a45;
+    --emas-kilau: linear-gradient(100deg, #f0d9a4 0%, #fff6dc 28%, #e3bf78 52%, #fdf0cc 76%, #e6c582 100%);
     --batik: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2256%22 height=%2256%22 viewBox=%220 0 56 56%22%3E%3Cg fill=%22none%22 stroke=%22%238c7a48%22 stroke-opacity=%220.17%22%3E%3Cellipse cx=%2214%22 cy=%2214%22 rx=%2215%22 ry=%227.5%22 transform=%22rotate%2845 14 14%29%22/%3E%3Ccircle cx=%2218%22 cy=%2218%22 r=%221.3%22/%3E%3Ccircle cx=%2210%22 cy=%2210%22 r=%221.3%22/%3E%3Cellipse cx=%2242%22 cy=%2214%22 rx=%2215%22 ry=%227.5%22 transform=%22rotate%28-45 42 14%29%22/%3E%3Ccircle cx=%2246%22 cy=%2210%22 r=%221.3%22/%3E%3Ccircle cx=%2238%22 cy=%2218%22 r=%221.3%22/%3E%3Cellipse cx=%2214%22 cy=%2242%22 rx=%2215%22 ry=%227.5%22 transform=%22rotate%28-45 14 42%29%22/%3E%3Ccircle cx=%2218%22 cy=%2238%22 r=%221.3%22/%3E%3Ccircle cx=%2210%22 cy=%2246%22 r=%221.3%22/%3E%3Cellipse cx=%2242%22 cy=%2242%22 rx=%2215%22 ry=%227.5%22 transform=%22rotate%2845 42 42%29%22/%3E%3Ccircle cx=%2246%22 cy=%2246%22 r=%221.3%22/%3E%3Ccircle cx=%2238%22 cy=%2238%22 r=%221.3%22/%3E%3Cpath d=%22M28 24.5l3.5 3.5-3.5 3.5-3.5-3.5zM0-3.5L3.5 0 0 3.5zM56-3.5L52.5 0 56 3.5zM0 52.5L3.5 56 0 59.5zM56 52.5L52.5 56 56 59.5z%22/%3E%3C/g%3E%3C/svg%3E");
     --batik-terang: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2256%22 height=%2256%22 viewBox=%220 0 56 56%22%3E%3Cg fill=%22none%22 stroke=%22%23ffffff%22 stroke-opacity=%220.11%22%3E%3Cellipse cx=%2214%22 cy=%2214%22 rx=%2215%22 ry=%227.5%22 transform=%22rotate%2845 14 14%29%22/%3E%3Ccircle cx=%2218%22 cy=%2218%22 r=%221.3%22/%3E%3Ccircle cx=%2210%22 cy=%2210%22 r=%221.3%22/%3E%3Cellipse cx=%2242%22 cy=%2214%22 rx=%2215%22 ry=%227.5%22 transform=%22rotate%28-45 42 14%29%22/%3E%3Ccircle cx=%2246%22 cy=%2210%22 r=%221.3%22/%3E%3Ccircle cx=%2238%22 cy=%2218%22 r=%221.3%22/%3E%3Cellipse cx=%2214%22 cy=%2242%22 rx=%2215%22 ry=%227.5%22 transform=%22rotate%28-45 14 42%29%22/%3E%3Ccircle cx=%2218%22 cy=%2238%22 r=%221.3%22/%3E%3Ccircle cx=%2210%22 cy=%2246%22 r=%221.3%22/%3E%3Cellipse cx=%2242%22 cy=%2242%22 rx=%2215%22 ry=%227.5%22 transform=%22rotate%2845 42 42%29%22/%3E%3Ccircle cx=%2246%22 cy=%2246%22 r=%221.3%22/%3E%3Ccircle cx=%2238%22 cy=%2238%22 r=%221.3%22/%3E%3Cpath d=%22M28 24.5l3.5 3.5-3.5 3.5-3.5-3.5zM0-3.5L3.5 0 0 3.5zM56-3.5L52.5 0 56 3.5zM0 52.5L3.5 56 0 59.5zM56 52.5L52.5 56 56 59.5z%22/%3E%3C/g%3E%3C/svg%3E");
     --sisi: max(24px, calc(50vw - 356px));
@@ -57,10 +59,11 @@
   h2 {
     color: var(--hijau);
     font-family: var(--huruf);
-    font-size: clamp(30px, 8.6vw, 40px);
+    font-size: clamp(38px, 11.4vw, 58px);
     font-weight: normal;
-    line-height: 1.2;
-    margin: 0 0 20px;
+    line-height: 1.12;
+    margin: 0 0 14px;
+    text-wrap: balance;
   }
   h3 {
     color: var(--merah);
@@ -70,7 +73,7 @@
   }
   p { margin: 0 0 12px; }
 
-  .garis { width: 64px; height: 3px; margin: -8px auto 24px; border-radius: 3px; background: var(--merah); }
+  .garis { width: 160px; height: 20px; margin: 0 auto 30px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 160 20%22%3E%3Cg fill=%22none%22 stroke=%22%23b08a45%22 stroke-width=%221.3%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M4 10H56M104 10H156%22/%3E%3Cg fill=%22%23b08a45%22 fill-opacity=%22.25%22%3E%3Cellipse cx=%2275%22 cy=%225%22 rx=%226%22 ry=%223%22 transform=%22rotate%2845 75 5%29%22/%3E%3Cellipse cx=%2285%22 cy=%225%22 rx=%226%22 ry=%223%22 transform=%22rotate%28-45 85 5%29%22/%3E%3Cellipse cx=%2275%22 cy=%2215%22 rx=%226%22 ry=%223%22 transform=%22rotate%28-45 75 15%29%22/%3E%3Cellipse cx=%2285%22 cy=%2215%22 rx=%226%22 ry=%223%22 transform=%22rotate%2845 85 15%29%22/%3E%3C/g%3E%3C/g%3E%3Ccircle cx=%2261%22 cy=%2210%22 r=%221.8%22 fill=%22%23b08a45%22/%3E%3Ccircle cx=%2299%22 cy=%2210%22 r=%221.8%22 fill=%22%23b08a45%22/%3E%3C/svg%3E") center / contain no-repeat; }
 
   /* TOMBOL */
   button, .tombol {
@@ -228,7 +231,7 @@
   #penutup .salam { color: var(--krem); }
 
   @media (prefers-reduced-motion: reduce) {
-    #amplop { animation: none; }
+    #amplop, #pembuka h1, #sampul h1, #penutup h1 { animation: none !important; }
     #kelopak { display: none; }
     .pita.muncul > .bunga { transition: none; }
   }
@@ -249,6 +252,17 @@
   .pita.muncul.tampil > .bunga { transform: none; }
   @media (min-width: 900px) { .bunga { width: 190px; height: 190px; } }
   @media (max-height: 640px) { #pembuka .bunga { width: 92px; height: 92px; } }
+
+  /* Tulisan pembuka kecil dan nama berwarna emas */
+  .kecil { font-size: 13px; letter-spacing: .24em; text-transform: uppercase; margin-right: -.24em !important; }
+  #pembuka h1, #sampul h1, #penutup h1 {
+    padding: .12em .1em .2em; margin: 0 -.1em; white-space: nowrap;
+    background: var(--emas-kilau); background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    color: #f3dda9; -webkit-text-fill-color: transparent;
+    animation: kilau 7s ease-in-out infinite alternate;
+  }
+  @keyframes kilau { from { background-position: 0 0; } to { background-position: 100% 0; } }
 
   /* ISI UNDANGAN */
   .bagian {
@@ -279,7 +293,7 @@
   .tanggal b { font-size: 54px; font-weight: 400; line-height: 1; font-variant-numeric: lining-nums; }
   #keLagu { display: none; margin-top: 10px; color: white; font-weight: 600; text-underline-offset: 4px; }
   body:not(.terkunci) #sampul .isi > * { animation: naik 0.9s both; }
-  body:not(.terkunci) #sampul .isi > :nth-child(2) { animation-delay: 0.25s; }
+  body:not(.terkunci) #sampul .isi > h1 { animation: naik 0.9s 0.25s both, kilau 7s ease-in-out infinite alternate; }
   body:not(.terkunci) #sampul .isi > :nth-child(3) { animation-delay: 0.5s; }
   body:not(.terkunci) #sampul .isi > :nth-child(n+4) { animation-delay: 0.75s; }
   @keyframes naik { from { opacity: 0; transform: translateY(22px); } }
@@ -292,12 +306,13 @@
   #salam { padding-top: 150px; padding-bottom: 40px; }
   .foto {
     display: block;
-    width: 290px;
-    max-width: 80%;
-    margin: 28px auto;
-    border-radius: 145px;
+    width: min(78vw, 340px);
+    margin: 34px auto 24px;
+    border-radius: 999px;
     border: 6px solid white;
-    outline: 1px solid var(--hijau-muda);
+    outline: 1.5px solid var(--emas);
+    outline-offset: 6px;
+    box-shadow: 0 14px 28px rgba(70,45,20,.2);
   }
 
   /* PITA WARNA: tiap bagian punya suasana sendiri */
@@ -312,7 +327,7 @@
   .pita-hijau { background: var(--hijau) var(--batik-terang); color: var(--krem); }
   .pita-krem { background: var(--krem) var(--batik); }
   .pita-merah h2, .pita-hijau h2, .pita-hijau > h3 { color: white; }
-  .pita-merah .garis, .pita-hijau .garis { background: #e2c79a; }
+  .pita-merah .garis, .pita-hijau .garis { background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 160 20%22%3E%3Cg fill=%22none%22 stroke=%22%23ecd196%22 stroke-width=%221.3%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M4 10H56M104 10H156%22/%3E%3Cg fill=%22%23ecd196%22 fill-opacity=%22.25%22%3E%3Cellipse cx=%2275%22 cy=%225%22 rx=%226%22 ry=%223%22 transform=%22rotate%2845 75 5%29%22/%3E%3Cellipse cx=%2285%22 cy=%225%22 rx=%226%22 ry=%223%22 transform=%22rotate%28-45 85 5%29%22/%3E%3Cellipse cx=%2275%22 cy=%2215%22 rx=%226%22 ry=%223%22 transform=%22rotate%28-45 75 15%29%22/%3E%3Cellipse cx=%2285%22 cy=%2215%22 rx=%226%22 ry=%223%22 transform=%22rotate%2845 85 15%29%22/%3E%3C/g%3E%3C/g%3E%3Ccircle cx=%2261%22 cy=%2210%22 r=%221.8%22 fill=%22%23ecd196%22/%3E%3Ccircle cx=%2299%22 cy=%2210%22 r=%221.8%22 fill=%22%23ecd196%22/%3E%3C/svg%3E"); }
   .pita-hijau .tombol { background: var(--krem); color: var(--hijau); font-weight: 600; }
   .pita-hijau .garis-tepi { background: transparent; color: var(--krem); border-color: var(--krem); }
 
@@ -326,7 +341,7 @@
   .foto-besar .kalimat {
     position: absolute; z-index: 1; left: 0; right: 0; bottom: 74px;
     max-width: 500px; margin: 0 auto; padding: 0 30px;
-    font-size: clamp(17px, 4.7vw, 22px); line-height: 1.65;
+    font-size: clamp(18px, 5.2vw, 26px); line-height: 1.6; text-wrap: balance;
   }
   @media (min-aspect-ratio: 1/1) {
     .foto-besar { height: 640px; max-height: none; }
@@ -353,7 +368,7 @@
   }
   .kotak b {
     display: block;
-    font-size: 28px;
+    font-size: 34px;
     line-height: 1.2;
     font-variant-numeric: tabular-nums;
   }
@@ -373,14 +388,15 @@
   }
   .kartu-acara p { margin: 0; }
   .ikon { display: block; width: 52px; height: 39px; margin: 0 auto 8px; fill: none; stroke: #b98a4a; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .kartu-acara .jam { font-size: 24px; color: var(--hijau); }
+  .kartu-acara h3 { font-size: 23px; }
+  .kartu-acara .jam { font-size: 38px; line-height: 1.3; color: var(--hijau); font-variant-numeric: lining-nums; }
   .kartu-acara { background: var(--krem); box-shadow: 0 8px 20px rgba(30,34,16,.2); }
 
   /* AYAT DAN KALIMAT KAMI */
   .arab {
     color: var(--hijau);
     font-family: "Amiri", serif;
-    font-size: 32px;
+    font-size: clamp(24px, 8.1vw, 46px);
     line-height: 2;
     margin: 0 0 16px;
   }
@@ -391,28 +407,31 @@
   .nama-lengkap {
     color: var(--hijau);
     font-family: var(--huruf);
-    font-size: clamp(26px, 7.6vw, 38px);
-    line-height: 1.25;
+    font-size: clamp(30px, 10vw, 54px);
+    line-height: 1.15;
+    text-wrap: balance;
     margin: 0 0 10px;
   }
   .mempelai p { margin: 0 0 4px; }
   .dan {
     color: var(--merah);
     font-family: var(--huruf);
-    font-size: 48px;
+    font-size: 76px;
     line-height: 1;
-    margin: 28px 0;
+    margin: 30px 0 34px;
   }
 
   .foto-profil {
     display: block;
-    width: 200px;
+    width: min(74vw, 320px);
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    margin: 0 auto 20px;
-    border-radius: 100px;
-    border: 5px solid white;
-    outline: 1px solid var(--hijau-muda);
+    margin: 12px auto 30px;
+    border-radius: 999px 999px 16px 16px;
+    border: 6px solid white;
+    outline: 1.5px solid var(--emas);
+    outline-offset: 6px;
+    box-shadow: 0 14px 28px rgba(70,45,20,.2);
   }
 
   /* GALERI */
@@ -650,7 +669,7 @@
   <svg class="bunga b-kiri-bawah" aria-hidden="true"><use href="#rangkai"/></svg>
   <svg class="bunga b-kanan-bawah" aria-hidden="true"><use href="#rangkai"/></svg>
   <div class="atas">
-    <p>Undangan Pernikahan</p>
+    <p class="kecil">Undangan Pernikahan</p>
     <h1>Aurel & Fauzan</h1>
   </div>
   <div id="amplop" onclick="bukaUndangan()" aria-hidden="true">
@@ -683,7 +702,7 @@
   <div id="sampul">
     <div class="latar"><img src="galeri-1-2.jpg" alt="Foto Aurel dan Fauzan"></div>
     <div class="isi">
-      <p>Kami akan menikah</p>
+      <p class="kecil">Kami akan menikah</p>
       <h1>Aurel & Fauzan</h1>
       <div class="tanggal"><span>Sabtu</span><b>13</b><span>Maret 2027</span></div>
       <p>Pakuhaji, Bandung Barat</p>

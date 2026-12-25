@@ -1,10 +1,20 @@
 <!DOCTYPE html>
-<!-- versi 12: lagu di HP -->
+<!-- versi 13: kalender dan tampilan WhatsApp -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Undangan Aurel & Fauzan</title>
+<!-- Tampilan link saat dibagikan di WhatsApp -->
+<meta name="description" content="Sabtu, 13 Maret 2027. Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari bahagia kami.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Undangan Pernikahan Aurel &amp; Fauzan">
+<meta property="og:description" content="Sabtu, 13 Maret 2027. Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari bahagia kami.">
+<meta property="og:image" content="https://trimaulanafauzan-jpg.github.io/Undangan/kartu-undangan.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 
 <style>
@@ -71,6 +81,7 @@
     text-decoration: none;
     transition: transform 0.2s, opacity 0.2s;
   }
+  .garis-tepi { background: transparent; color: var(--merah); border: 2px solid var(--merah); padding: 12px 30px; }
   button:hover, .tombol:hover { transform: translateY(-2px); }
   button:disabled { opacity: 0.6; }
 
@@ -453,6 +464,8 @@
     <h3>Lokasi</h3>
     <p>Temu Space dan Pakuhaji Highland Eco Resort<br>Ngamprah, Kabupaten Bandung Barat, Jawa Barat 40552</p>
     <a class="tombol" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Pakuhaji+Highland+Eco+Resort+Ngamprah">Buka Google Maps</a>
+    <br>
+    <a class="tombol garis-tepi" id="kalender" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pernikahan%20Aurel%20%26%20Fauzan&amp;dates=20270313T080000Z/20270313T140000Z&amp;ctz=Asia/Jakarta&amp;details=Akad%20Nikah%20pukul%2015%3A00%20WIB%0AResepsi%20pukul%2018%3A00%20WIB%0A%0AUndangan%3A%20https%3A//trimaulanafauzan-jpg.github.io/Undangan/&amp;location=Temu%20Space%20dan%20Pakuhaji%20Highland%20Eco%20Resort%2C%20Ngamprah%2C%20Kabupaten%20Bandung%20Barat%2C%20Jawa%20Barat%2040552">Simpan ke Kalender</a>
   </div>
 
   <!-- GALERI -->
@@ -584,6 +597,13 @@
   function gantiMusik() {
     if (!pemutar) return;
     pemutar.togglePlay();
+  }
+
+  // iPhone dan iPad memakai Kalender Apple, yang lain Google Kalender
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    const tombolKalender = document.getElementById("kalender");
+    tombolKalender.href = "acara.ics";
+    tombolKalender.removeAttribute("target");
   }
 
   // Galeri: perbesar foto saat ditekan

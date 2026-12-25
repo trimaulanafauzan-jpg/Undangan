@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 21: urutan dan cerita dirapikan -->
+<!-- versi 22: bunga dan penutup foto -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -230,7 +230,25 @@
   @media (prefers-reduced-motion: reduce) {
     #amplop { animation: none; }
     #kelopak { display: none; }
+    .pita.muncul > .bunga { transition: none; }
   }
+
+  /* RANGKAIAN BUNGA di sudut */
+  #isi { overflow: hidden; }   /* supaya bunga di tepi tidak membuat halaman bergeser */
+  .bunga {
+    position: absolute !important; z-index: 1;
+    width: 132px; height: 132px;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 5px rgba(50,25,10,.22));
+  }
+  .b-kiri { left: -34px; top: -38px; }
+  .b-kanan { right: -34px; top: -38px; scale: -1 1; }
+  .b-kiri-bawah { left: -34px; bottom: -34px; scale: 1 -1; }
+  .b-kanan-bawah { right: -34px; bottom: -34px; scale: -1 -1; }
+  .pita.muncul > .bunga { translate: none; transform: scale(.4) rotate(-50deg); transition: transform 1.3s cubic-bezier(.2,.9,.3,1.1), opacity .6s; }
+  .pita.muncul.tampil > .bunga { transform: none; }
+  @media (min-width: 900px) { .bunga { width: 190px; height: 190px; } }
+  @media (max-height: 640px) { #pembuka .bunga { width: 92px; height: 92px; } }
 
   /* ISI UNDANGAN */
   .bagian {
@@ -271,7 +289,7 @@
     #sampul .latar::after { display: none; }
     #sampul h1 { font-size: clamp(36px, 5vw, 72px); }
   }
-  #salam { overflow: hidden; padding-top: 150px; padding-bottom: 40px; }
+  #salam { padding-top: 150px; padding-bottom: 40px; }
   .foto {
     display: block;
     width: 290px;
@@ -354,6 +372,7 @@
     color: var(--teks);
   }
   .kartu-acara p { margin: 0; }
+  .ikon { display: block; width: 52px; height: 39px; margin: 0 auto 8px; fill: none; stroke: #b98a4a; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .kartu-acara .jam { font-size: 24px; color: var(--hijau); }
   .kartu-acara { background: var(--krem); box-shadow: 0 8px 20px rgba(30,34,16,.2); }
 
@@ -550,6 +569,15 @@
     background: var(--hijau) var(--batik-terang);
     color: var(--krem);
   }
+  #penutup { padding-top: 0; }
+  #penutup .latar { position: relative; height: min(118vw, 560px); margin: 0 -24px -46px; }
+  #penutup .latar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+  #penutup .latar::after { content: ""; position: absolute; inset: 0 0 -1px; background: linear-gradient(to bottom, rgba(90,99,50,0) 55%, rgba(90,99,50,.8) 82%, var(--hijau) 99%); }
+  #penutup .latar ~ div { position: relative; z-index: 2; }
+  @media (min-width: 700px) {
+    #penutup .latar { width: 460px; height: 560px; margin: 90px auto 24px; border-radius: 230px 230px 20px 20px; overflow: hidden; border: 6px solid var(--krem); }
+    #penutup .latar::after { display: none; }
+  }
   #penutup h1 { color: white; }
   #penutup .daun { color: var(--daun-gelap); }
   #penutup p { max-width: 460px; margin-left: auto; margin-right: auto; }
@@ -601,6 +629,14 @@
       <circle cx="93" cy="146" r="5.5"/><circle cx="42" cy="122" r="5"/><circle cx="86" cy="88" r="4.5"/>
     </g>
   </symbol>
+  <symbol id="bunga" viewBox="-50 -50 100 100">
+    <defs><path id="kp" d="M0 0C-11 -14 -10 -38 0 -47C10 -38 11 -14 0 0Z"/></defs>
+    <g fill="currentColor" stroke="#4a1210" stroke-opacity=".28" stroke-width="1"><use href="#kp" transform="rotate(0) scale(1)"/><use href="#kp" transform="rotate(26) scale(1)"/><use href="#kp" transform="rotate(51) scale(1)"/><use href="#kp" transform="rotate(77) scale(1)"/><use href="#kp" transform="rotate(103) scale(1)"/><use href="#kp" transform="rotate(129) scale(1)"/><use href="#kp" transform="rotate(154) scale(1)"/><use href="#kp" transform="rotate(180) scale(1)"/><use href="#kp" transform="rotate(206) scale(1)"/><use href="#kp" transform="rotate(231) scale(1)"/><use href="#kp" transform="rotate(257) scale(1)"/><use href="#kp" transform="rotate(283) scale(1)"/><use href="#kp" transform="rotate(309) scale(1)"/><use href="#kp" transform="rotate(334) scale(1)"/><use href="#kp" transform="rotate(12) scale(0.76)"/><use href="#kp" transform="rotate(42) scale(0.76)"/><use href="#kp" transform="rotate(72) scale(0.76)"/><use href="#kp" transform="rotate(102) scale(0.76)"/><use href="#kp" transform="rotate(132) scale(0.76)"/><use href="#kp" transform="rotate(162) scale(0.76)"/><use href="#kp" transform="rotate(192) scale(0.76)"/><use href="#kp" transform="rotate(222) scale(0.76)"/><use href="#kp" transform="rotate(252) scale(0.76)"/><use href="#kp" transform="rotate(282) scale(0.76)"/><use href="#kp" transform="rotate(312) scale(0.76)"/><use href="#kp" transform="rotate(342) scale(0.76)"/><g fill="#fff" fill-opacity="0.13" stroke="none"><use href="#kp" transform="rotate(12) scale(0.76)"/><use href="#kp" transform="rotate(42) scale(0.76)"/><use href="#kp" transform="rotate(72) scale(0.76)"/><use href="#kp" transform="rotate(102) scale(0.76)"/><use href="#kp" transform="rotate(132) scale(0.76)"/><use href="#kp" transform="rotate(162) scale(0.76)"/><use href="#kp" transform="rotate(192) scale(0.76)"/><use href="#kp" transform="rotate(222) scale(0.76)"/><use href="#kp" transform="rotate(252) scale(0.76)"/><use href="#kp" transform="rotate(282) scale(0.76)"/><use href="#kp" transform="rotate(312) scale(0.76)"/><use href="#kp" transform="rotate(342) scale(0.76)"/></g><use href="#kp" transform="rotate(4) scale(0.52)"/><use href="#kp" transform="rotate(44) scale(0.52)"/><use href="#kp" transform="rotate(84) scale(0.52)"/><use href="#kp" transform="rotate(124) scale(0.52)"/><use href="#kp" transform="rotate(164) scale(0.52)"/><use href="#kp" transform="rotate(204) scale(0.52)"/><use href="#kp" transform="rotate(244) scale(0.52)"/><use href="#kp" transform="rotate(284) scale(0.52)"/><use href="#kp" transform="rotate(324) scale(0.52)"/><g fill="#fff" fill-opacity="0.26" stroke="none"><use href="#kp" transform="rotate(4) scale(0.52)"/><use href="#kp" transform="rotate(44) scale(0.52)"/><use href="#kp" transform="rotate(84) scale(0.52)"/><use href="#kp" transform="rotate(124) scale(0.52)"/><use href="#kp" transform="rotate(164) scale(0.52)"/><use href="#kp" transform="rotate(204) scale(0.52)"/><use href="#kp" transform="rotate(244) scale(0.52)"/><use href="#kp" transform="rotate(284) scale(0.52)"/><use href="#kp" transform="rotate(324) scale(0.52)"/></g></g>
+    <circle r="7" fill="#7a2a1c"/><circle r="4" fill="#e9b949"/>
+  </symbol>
+  <symbol id="rangkai" viewBox="0 0 200 200">
+    <path d="M70 80Q118.0 47.0 150 30" fill="none" stroke="#7d8650" stroke-width="1.6"/><circle cx="150" cy="30" r="5" fill="#e9b949"/><circle cx="144" cy="33" r="4.2" fill="#e9b949"/><circle cx="127" cy="45" r="4.2" fill="#e9b949"/><circle cx="128" cy="44" r="3.6" fill="#e9b949"/><circle cx="112" cy="56" r="3.6" fill="#e9b949"/><path d="M60 90Q58.0 126.0 40 178" fill="none" stroke="#7d8650" stroke-width="1.6"/><circle cx="40" cy="178" r="5" fill="#c4515c"/><circle cx="50" cy="159" r="4.2" fill="#c4515c"/><circle cx="37" cy="165" r="4.2" fill="#c4515c"/><circle cx="54" cy="142" r="3.6" fill="#c4515c"/><circle cx="42" cy="149" r="3.6" fill="#c4515c"/><path d="M0 0 C8 -15 34 -18 54 -4 C38 10 12 12 0 0Z" fill="#8c9560" transform="translate(80 70) rotate(-8) scale(1.35)"/><path d="M4 -1L46 -4" stroke="#4d5629" stroke-opacity=".45" fill="none" transform="translate(80 70) rotate(-8) scale(1.35)"/><path d="M0 0 C8 -15 34 -18 54 -4 C38 10 12 12 0 0Z" fill="#a5ad7c" transform="translate(92 92) rotate(28) scale(1.25)"/><path d="M4 -1L46 -4" stroke="#4d5629" stroke-opacity=".45" fill="none" transform="translate(92 92) rotate(28) scale(1.25)"/><path d="M0 0 C8 -15 34 -18 54 -4 C38 10 12 12 0 0Z" fill="#8c9560" transform="translate(76 104) rotate(62) scale(1.3)"/><path d="M4 -1L46 -4" stroke="#4d5629" stroke-opacity=".45" fill="none" transform="translate(76 104) rotate(62) scale(1.3)"/><path d="M0 0 C8 -15 34 -18 54 -4 C38 10 12 12 0 0Z" fill="#a5ad7c" transform="translate(40 108) rotate(98) scale(1.2)"/><path d="M4 -1L46 -4" stroke="#4d5629" stroke-opacity=".45" fill="none" transform="translate(40 108) rotate(98) scale(1.2)"/><path d="M0 0 C8 -15 34 -18 54 -4 C38 10 12 12 0 0Z" fill="#a5ad7c" transform="translate(100 40) rotate(-30) scale(1.05)"/><path d="M4 -1L46 -4" stroke="#4d5629" stroke-opacity=".45" fill="none" transform="translate(100 40) rotate(-30) scale(1.05)"/><use href="#bunga" x="73.0" y="21.0" width="62" height="62" color="#c4515c"/><use href="#bunga" x="15.0" y="83.0" width="66" height="66" color="#a23344"/><use href="#bunga" x="4.0" y="0.0" width="104" height="104" color="#d9763a"/><use href="#bunga" x="75.0" y="75.0" width="46" height="46" color="#e3a83f"/>
+  </symbol>
 </svg>
 
 <!-- HALAMAN PEMBUKA -->
@@ -609,6 +645,10 @@
   <svg class="daun kanan-atas" aria-hidden="true"><use href="#daun"/></svg>
   <svg class="daun kiri-bawah" aria-hidden="true"><use href="#daun"/></svg>
   <svg class="daun kanan-bawah" aria-hidden="true"><use href="#daun"/></svg>
+  <svg class="bunga b-kiri" aria-hidden="true"><use href="#rangkai"/></svg>
+  <svg class="bunga b-kanan" aria-hidden="true"><use href="#rangkai"/></svg>
+  <svg class="bunga b-kiri-bawah" aria-hidden="true"><use href="#rangkai"/></svg>
+  <svg class="bunga b-kanan-bawah" aria-hidden="true"><use href="#rangkai"/></svg>
   <div class="atas">
     <p>Undangan Pernikahan</p>
     <h1>Aurel & Fauzan</h1>
@@ -655,6 +695,8 @@
   <div class="bagian pita pita-krem muncul" id="salam">
     <svg class="daun kiri-atas" aria-hidden="true"><use href="#daun"/></svg>
     <svg class="daun kanan-atas" aria-hidden="true"><use href="#daun"/></svg>
+    <svg class="bunga b-kiri" aria-hidden="true"><use href="#rangkai"/></svg>
+    <svg class="bunga b-kanan" aria-hidden="true"><use href="#rangkai"/></svg>
     <p class="salam">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
     <p>Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari bahagia kami.</p>
     <p id="ajakan">Ketuk &#9654;&#xFE0E; untuk memutar lagu kami</p>
@@ -677,6 +719,7 @@
 
   <!-- PROFIL MEMPELAI -->
   <div class="bagian pita pita-krem muncul">
+    <svg class="bunga b-kanan" aria-hidden="true"><use href="#rangkai"/></svg>
     <div class="mempelai">
       <img class="foto-profil" src="aurel-2.jpg" alt="Foto Aurel" loading="lazy">
       <p class="nama-lengkap">Aurellien Dheazahra Sandra, S.Psi.</p>
@@ -700,15 +743,18 @@
   </div>
 
   <div class="bagian pita pita-hijau muncul">
+    <svg class="bunga b-kiri" aria-hidden="true"><use href="#rangkai"/></svg>
     <h2>Waktu & Tempat</h2>
     <div class="garis"></div>
     <div class="acara">
       <div class="kartu-acara">
+        <svg class="ikon" viewBox="0 0 48 36" aria-hidden="true"><circle cx="18" cy="22" r="11"/><circle cx="30" cy="22" r="11"/><path d="M14 8l4-5 4 5-4 4z"/></svg>
         <h3>Akad Nikah</h3>
         <p>Sabtu, 13 Maret 2027</p>
         <p class="jam">15:00 WIB</p>
       </div>
       <div class="kartu-acara">
+        <svg class="ikon" viewBox="0 0 48 36" aria-hidden="true"><path d="M6 29h36M9 29a15 15 0 0 1 30 0M24 14v-3"/><circle cx="24" cy="8.500" r="2.500"/><path d="M15 26a9 9 0 0 1 6-7"/></svg>
         <h3>Resepsi</h3>
         <p>Sabtu, 13 Maret 2027</p>
         <p class="jam">18:00 WIB</p>
@@ -723,6 +769,7 @@
 
   <!-- CERITA -->
   <div class="bagian pita pita-pasir muncul">
+    <svg class="bunga b-kanan" aria-hidden="true"><use href="#rangkai"/></svg>
     <h2>Cerita Kami</h2>
     <div class="garis"></div>
     <p class="cerita">Kami tidak pernah tahu pasti kapan rasa ini mulai tumbuh. Hanya dua orang yang dipertemukan dalam keseharian yang sama, lalu perlahan terbiasa untuk saling ada.</p>
@@ -751,13 +798,14 @@
 
   <!-- GALERI -->
   <div class="bagian pita pita-pasir muncul">
+    <svg class="bunga b-kiri" aria-hidden="true"><use href="#rangkai"/></svg>
     <h2>Galeri Kami</h2>
     <div class="garis"></div>
     <div class="galeri">
-      <button onclick="bukaFoto('galeri-1-2.jpg')" aria-label="Perbesar foto 1"><img src="galeri-1-2.jpg" alt="Foto prewedding Aurel dan Fauzan 1" loading="lazy"></button>
-      <button onclick="bukaFoto('galeri-2-2.jpg')" aria-label="Perbesar foto 2"><img src="galeri-2-2.jpg" alt="Foto prewedding Aurel dan Fauzan 2" loading="lazy"></button>
-      <button onclick="bukaFoto('galeri-3-2.jpg')" aria-label="Perbesar foto 3"><img src="galeri-3-2.jpg" alt="Foto prewedding Aurel dan Fauzan 3" loading="lazy"></button>
-      <button onclick="bukaFoto('galeri-4-2.jpg')" aria-label="Perbesar foto 4"><img src="galeri-4-2.jpg" alt="Foto prewedding Aurel dan Fauzan 4" loading="lazy"></button>
+      <button onclick="bukaFoto('galeri-3-2.jpg')" aria-label="Perbesar foto 1"><img src="galeri-3-2.jpg" alt="Foto prewedding Aurel dan Fauzan 1" loading="lazy"></button>
+      <button onclick="bukaFoto('galeri-4-2.jpg')" aria-label="Perbesar foto 2"><img src="galeri-4-2.jpg" alt="Foto prewedding Aurel dan Fauzan 2" loading="lazy"></button>
+      <button onclick="bukaFoto('galeri-2-2.jpg')" aria-label="Perbesar foto 3"><img src="galeri-2-2.jpg" alt="Foto prewedding Aurel dan Fauzan 3" loading="lazy"></button>
+      <button onclick="bukaFoto('galeri-1-2.jpg')" aria-label="Perbesar foto 4"><img src="galeri-1-2.jpg" alt="Foto prewedding Aurel dan Fauzan 4" loading="lazy"></button>
     </div>
     <div class="geser">
       <button onclick="geserFoto(-1)" aria-label="Foto sebelumnya">&lsaquo;</button>
@@ -772,6 +820,7 @@
   </dialog>
 
   <div class="bagian pita pita-krem muncul">
+    <svg class="bunga b-kanan" aria-hidden="true"><use href="#rangkai"/></svg>
     <h2>Ucapan & Doa</h2>
     <div class="garis"></div>
     <input id="isiNama" maxlength="60" placeholder="Nama Anda" aria-label="Nama Anda">
@@ -793,6 +842,9 @@
   </div>
 
   <div id="penutup">
+    <div class="latar"><img src="galeri-4-2.jpg" alt="Aurel dan Fauzan tertawa bersama" loading="lazy"></div>
+    <svg class="bunga b-kiri-bawah" aria-hidden="true"><use href="#rangkai"/></svg>
+    <svg class="bunga b-kanan-bawah" aria-hidden="true"><use href="#rangkai"/></svg>
     <svg class="daun kiri-bawah" aria-hidden="true"><use href="#daun"/></svg>
     <svg class="daun kanan-bawah" aria-hidden="true"><use href="#daun"/></svg>
     <div class="muncul">

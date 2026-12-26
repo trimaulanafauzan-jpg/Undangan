@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 33: dress code mahogany -->
+<!-- versi 34: video dengan lagu kami -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -537,6 +537,22 @@
   }
   .info b { display: block; color: var(--merah); }
 
+  /* VIDEO */
+  .bingkai-video {
+    position: relative; width: min(74vw, 320px); aspect-ratio: 9 / 16; margin: 10px auto 26px;
+    border: 6px solid var(--krem); border-radius: 24px; overflow: hidden;
+    outline: 1.5px solid #e2c79a; outline-offset: 6px;
+    box-shadow: 0 14px 28px rgba(40,10,15,.35); background: #5f1c25;
+  }
+  .bingkai-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .bingkai-video button {
+    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border-radius: 0;
+    display: flex; align-items: center; justify-content: center; background: rgba(60,15,22,.06); transition: opacity .3s;
+  }
+  .bingkai-video button:hover { transform: none; }
+  .bingkai-video button svg { width: 76px; height: 76px; filter: drop-shadow(0 4px 10px rgba(40,10,15,.4)); }
+  .bingkai-video.main button { opacity: 0; }
+
   /* KADO */
   #kado[hidden] { display: none; }
   .kado-isi { max-width: 440px; margin: 0 auto; }
@@ -832,6 +848,19 @@
     <p class="cerita">Kini, dengan restu keluarga, kami melangkah dalam ikatan yang lebih mulia. Semoga kami tetap menjadi dua insan yang tak lelah saling memilih, menuliskan kisah seumur hidup dengan nama yang sama di setiap lembarannya.</p>
   </div>
 
+  <!-- VIDEO -->
+  <div class="bagian pita pita-merah muncul" id="film">
+    <h2>Momen Kami</h2>
+    <div class="garis"></div>
+    <div class="bingkai-video">
+      <video id="videoKami" src="video-kami.mp4" poster="video-sampul.jpg" preload="none" muted playsinline></video>
+      <button onclick="putarVideo()" aria-label="Putar video">
+        <svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="#f6f3ea"/><path d="M31 24.500v27a1.500 1.500 0 0 0 2.300 1.300l21-13.500a1.500 1.500 0 0 0 0-2.600l-21-13.500a1.500 1.500 0 0 0-2.300 1.300z" fill="#8e2f3c"/></svg>
+      </button>
+    </div>
+    <p class="kredit">Video oleh Studio Prewed</p>
+  </div>
+
   <!-- INFO TAMU -->
   <div class="bagian pita pita-krem muncul">
     <h2>Info untuk Tamu</h2>
@@ -986,6 +1015,7 @@
   let sudahDibuka = false;
   let pemutarSiap = false;
   let laguJalan = false;
+  let laguBerhenti = true;
 
   window.onSpotifyIframeApiReady = function (alat) {
     alatSpotify = alat;
@@ -1007,6 +1037,7 @@
       });
       kontrol.addListener("playback_update", function (e) {
         const berhenti = e.data.isPaused;
+        laguBerhenti = berhenti;
         if (!berhenti) {
           laguJalan = true;
           tombolMusik.style.display = "block";
@@ -1067,6 +1098,26 @@
     kotak.querySelector("img").src = nama;
     kotak.showModal();
   }
+
+  // Video: gambarnya tanpa suara, diiringi lagu dari kartu Spotify
+  const videoKami = document.getElementById("videoKami");
+  function putarVideo() {
+    if (!videoKami.paused) { videoKami.pause(); return; }
+    videoKami.muted = true;
+    const coba = videoKami.play();
+    if (coba) coba.catch(function () {});
+    // Kalau lagunya sudah selesai, putar lagi untuk mengiringi video
+    if (pemutar && pemutarSiap && laguBerhenti) {
+      if (laguJalan) pemutar.togglePlay(); else pemutar.play();
+    }
+  }
+  function tandaVideo() {
+    const jalan = !videoKami.paused && !videoKami.ended;
+    videoKami.parentElement.classList.toggle("main", jalan);
+    videoKami.nextElementSibling.setAttribute("aria-label", jalan ? "Jeda video" : "Putar video");
+  }
+  ["play", "pause"].forEach(function (n) { videoKami.addEventListener(n, tandaVideo); });
+  videoKami.addEventListener("ended", function () { videoKami.load(); tandaVideo(); });
 
   // Kado: tampilkan hanya yang sudah diisi
   function kartuKado(baris, teksTombol, salinan) {

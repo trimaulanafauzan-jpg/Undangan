@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 31: terang foto disamakan -->
+<!-- versi 32: foto disesuaikan tiap bagian -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -30,6 +30,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="galeri-12-rata.jpg">
 <link rel="preload" as="image" href="galeri-1-rata.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Parisienne&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 
@@ -177,7 +178,7 @@
     inset: 5% 4%; z-index: 2;
     padding: 6px; background: white; border-radius: 4px;
   }
-  #amplop .surat img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; border-radius: 2px; }
+  #amplop .surat img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; border-radius: 2px; }
   #amplop .saku { inset: 0; z-index: 3; border-radius: 6px; overflow: hidden; }
   #amplop .lidah { left: 0; top: 0; width: 100%; height: 60%; z-index: 4; transform-origin: top; }
   #amplop .segel {
@@ -244,6 +245,7 @@
   }
   .salam { color: var(--merah); font-style: italic; }
   #penutup .salam { color: var(--krem); }
+  #penutup p { text-wrap: balance; }
 
   @media (prefers-reduced-motion: reduce) {
     #amplop, #pembuka h1, #sampul h1, #penutup h1 { animation: none !important; }
@@ -298,7 +300,7 @@
   #sampul .latar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; }
   #sampul .latar::after {
     content: ""; position: absolute; inset: 0 0 -1px;
-    background: linear-gradient(to bottom, rgba(142,47,60,0) 56%, rgba(142,47,60,.8) 82%, var(--merah) 99%);
+    background: linear-gradient(to bottom, rgba(142,47,60,0) 62%, rgba(142,47,60,.45) 74%, rgba(142,47,60,.88) 86%, var(--merah) 98%);
   }
   #sampul .isi { position: relative; }
   #sampul h1 { color: white; margin: 2px 0 12px; }
@@ -347,11 +349,11 @@
   .pita-hijau .garis-tepi { background: transparent; color: var(--krem); border-color: var(--krem); }
 
   /* FOTO BESAR DENGAN KALIMAT KAMI */
-  .foto-besar { position: relative; height: 165vw; max-height: 92vh; min-height: 540px; overflow: hidden; background: #3b1a1d; color: white; }
+  .foto-besar { position: relative; height: 165vw; max-height: 92vh; min-height: 540px; overflow: hidden; background: var(--merah) var(--batik-terang); color: white; }
   .foto-besar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
   .foto-besar::after {
     content: ""; position: absolute; inset: 0;
-    background: linear-gradient(to bottom, rgba(59,26,29,0) 48%, rgba(59,26,29,.78) 72%, rgba(59,26,29,.95) 100%);
+    background: linear-gradient(to bottom, rgba(142,47,60,0) 46%, rgba(142,47,60,.55) 58%, rgba(142,47,60,.92) 72%, var(--merah) 88%);
   }
   .foto-besar .kalimat {
     position: absolute; z-index: 1; left: 0; right: 0; bottom: 74px;
@@ -621,9 +623,9 @@
     color: var(--krem);
   }
   #penutup { padding-top: 0; }
-  #penutup .latar { position: relative; height: min(118vw, 560px); margin: 0 -24px -46px; }
-  #penutup .latar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
-  #penutup .latar::after { content: ""; position: absolute; inset: 0 0 -1px; background: linear-gradient(to bottom, rgba(90,99,50,0) 55%, rgba(90,99,50,.8) 82%, var(--hijau) 99%); }
+  #penutup .latar { position: relative; overflow: hidden; height: min(124vw, 560px); margin: 0 -24px -46px; }
+  #penutup .latar img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transform: scale(1.22); transform-origin: 50% 38%; }
+  #penutup .latar::after { content: ""; position: absolute; inset: 0 0 -1px; background: linear-gradient(to bottom, rgba(90,99,50,0) 56%, rgba(90,99,50,.55) 70%, rgba(90,99,50,.93) 84%, var(--hijau) 95%); }
   #penutup .latar ~ div { position: relative; z-index: 2; }
   @media (min-width: 700px) {
     #penutup .latar { width: 460px; height: 560px; margin: 90px auto 24px; border-radius: 230px 230px 20px 20px; overflow: hidden; border: 6px solid var(--krem); }
@@ -706,7 +708,7 @@
   </div>
   <div id="amplop" onclick="bukaUndangan()" aria-hidden="true">
     <div class="belakang"></div>
-    <div class="surat"><img src="galeri-1-rata.jpg" alt=""></div>
+    <div class="surat"><img src="galeri-12-rata.jpg" alt=""></div>
     <div class="saku"><svg viewBox="0 0 300 200" preserveAspectRatio="none">
       <path d="M0 0 L152 112 L0 200Z" fill="#eadfc6"/>
       <path d="M300 0 L148 112 L300 200Z" fill="#eadfc6"/>
@@ -860,14 +862,13 @@
       <button onclick="bukaFoto('galeri-10-rata.jpg')" aria-label="Perbesar foto 3"><img src="galeri-10-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 3" loading="lazy"></button>
       <button onclick="bukaFoto('galeri-6-rata.jpg')" aria-label="Perbesar foto 4"><img src="galeri-6-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 4" loading="lazy"></button>
       <button onclick="bukaFoto('galeri-8-rata.jpg')" aria-label="Perbesar foto 5"><img src="galeri-8-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 5" loading="lazy"></button>
-      <button onclick="bukaFoto('galeri-11-rata.jpg')" aria-label="Perbesar foto 6"><img src="galeri-11-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 6" loading="lazy"></button>
-      <button onclick="bukaFoto('galeri-9-rata.jpg')" aria-label="Perbesar foto 7"><img src="galeri-9-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 7" loading="lazy"></button>
-      <button onclick="bukaFoto('galeri-3-rata.jpg')" aria-label="Perbesar foto 8"><img src="galeri-3-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 8" loading="lazy"></button>
-      <button onclick="bukaFoto('galeri-12-rata.jpg')" aria-label="Perbesar foto 9"><img src="galeri-12-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 9" loading="lazy"></button>
+      <button onclick="bukaFoto('galeri-9-rata.jpg')" aria-label="Perbesar foto 6"><img src="galeri-9-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 6" loading="lazy"></button>
+      <button onclick="bukaFoto('galeri-3-rata.jpg')" aria-label="Perbesar foto 7"><img src="galeri-3-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 7" loading="lazy"></button>
+      <button onclick="bukaFoto('galeri-4-rata.jpg')" aria-label="Perbesar foto 8"><img src="galeri-4-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 8" loading="lazy"></button>
     </div>
     <div class="geser">
       <button onclick="geserFoto(-1)" aria-label="Foto sebelumnya">&lsaquo;</button>
-      <span id="nomorFoto">1 / 9</span>
+      <span id="nomorFoto">1 / 8</span>
       <button onclick="geserFoto(1)" aria-label="Foto berikutnya">&rsaquo;</button>
     </div>
     <p class="kredit">Foto oleh Studio Prewed</p>
@@ -908,7 +909,7 @@
   </div>
 
   <div id="penutup">
-    <div class="latar"><img src="galeri-4-rata.jpg" alt="Aurel dan Fauzan tertawa bersama" loading="lazy"></div>
+    <div class="latar"><img src="galeri-11-rata.jpg" alt="Aurel dan Fauzan" loading="lazy"></div>
     <svg class="bunga b-kiri-bawah" aria-hidden="true"><use href="#rangkai"/></svg>
     <svg class="bunga b-kanan-bawah" aria-hidden="true"><use href="#rangkai"/></svg>
     <svg class="daun kiri-bawah" aria-hidden="true"><use href="#daun"/></svg>

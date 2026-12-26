@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 34: video dengan lagu kami -->
+<!-- versi 35: lagu menyala lagi saat video diputar -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -1016,6 +1016,20 @@
   let pemutarSiap = false;
   let laguJalan = false;
   let laguBerhenti = true;
+  let kabarLagu = 0, kabarRutin = 0, laguSelesai = Infinity;
+
+  // Spotify tidak memberi kabar saat cuplikan lagu habis, jadi dicek dari
+  // waktu selesainya dan dari kabar rutin yang tiba-tiba berhenti
+  function laguDiam() {
+    const kini = Date.now();
+    return laguBerhenti || kini > laguSelesai + 1200 || (kabarRutin >= 5 && kini - kabarLagu > 3000);
+  }
+  setInterval(function () {
+    if (!laguJalan) return;
+    const diam = laguDiam();
+    tombolMusik.classList.toggle("mati", diam);
+    tombolMusik.setAttribute("aria-label", diam ? "Nyalakan musik" : "Matikan musik");
+  }, 1000);
 
   window.onSpotifyIframeApiReady = function (alat) {
     alatSpotify = alat;
@@ -1037,6 +1051,11 @@
       });
       kontrol.addListener("playback_update", function (e) {
         const berhenti = e.data.isPaused;
+        const kini = Date.now();
+        const jeda = kini - kabarLagu;
+        if (!berhenti && jeda > 100 && jeda < 2000) kabarRutin++;
+        kabarLagu = kini;
+        laguSelesai = e.data.duration > 0 ? kini + e.data.duration - (e.data.position || 0) : Infinity;
         laguBerhenti = berhenti;
         if (!berhenti) {
           laguJalan = true;
@@ -1107,8 +1126,10 @@
     const coba = videoKami.play();
     if (coba) coba.catch(function () {});
     // Kalau lagunya sudah selesai, putar lagi untuk mengiringi video
-    if (pemutar && pemutarSiap && laguBerhenti) {
-      if (laguJalan) pemutar.togglePlay(); else pemutar.play();
+    if (pemutar && pemutarSiap && laguDiam()) {
+      if (!laguJalan) { pemutar.play(); return; }
+      pemutar.togglePlay();
+      setTimeout(function () { if (laguBerhenti && !videoKami.paused) pemutar.togglePlay(); }, 1200);
     }
   }
   function tandaVideo() {

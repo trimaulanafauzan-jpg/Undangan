@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 37: kalimat baru dan hashtag -->
+<!-- versi 39: kalimat kocak -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -539,6 +539,7 @@
   .info b { display: block; color: var(--merah); }
 
   /* VIDEO */
+  .kata-video { font-style: italic; margin: 0 auto 24px; text-wrap: balance; }
   .bingkai-video {
     position: relative; width: min(74vw, 320px); aspect-ratio: 9 / 16; margin: 10px auto 26px;
     border: 6px solid var(--krem); border-radius: 24px; overflow: hidden;
@@ -768,7 +769,7 @@
       <p class="kecil">Hari Bahagia</p>
       <h1>Aurel & Fauzan</h1>
       <div class="tanggal"><span>Sabtu</span><b>13</b><span>Maret 2027</span></div>
-      <p class="semboyan">Dua insan yang tak lelah saling memilih</p>
+      <p class="semboyan">Capek ditanya kapan, ini jawabannya</p>
       <p><a id="keLagu" href="#ajakan">&#9834; Ke lagu kami</a></p>
     </div>
   </div>
@@ -865,6 +866,7 @@
   <div class="bagian pita pita-merah muncul" id="film">
     <h2>Momen Kami</h2>
     <div class="garis"></div>
+    <p class="kata-video">Aslinya memang begini, bukan arahan fotografer.</p>
     <div class="bingkai-video">
       <video id="videoKami" src="video-kami.mp4" poster="video-sampul.jpg" preload="none" muted playsinline></video>
       <button onclick="putarVideo()" aria-label="Putar video">
@@ -889,8 +891,8 @@
       <span><i style="background: #fbf9f4"></i>Off White</span>
     </div>
     <div class="info"><b>Parkir</b>Penumpang bisa turun dulu di area bawah, lalu mobil diparkir di area atas.</div>
-    <div class="info"><b>Alas kaki</b>Jalan ke lokasi cukup terjal. Pilih alas kaki yang nyaman dan hindari hak runcing, ya.</div>
-    <div class="info"><b>Pakaian hangat</b>Malam di dataran tinggi bisa terasa dingin. Jangan lupa bawa jaket atau luaran.</div>
+    <div class="info"><b>Alas kaki</b>Jalan ke lokasi cukup terjal. Hindari hak runcing, biar yang jatuh cuma jatuh cinta.</div>
+    <div class="info"><b>Pakaian hangat</b>Malam di sana dingin. Bawa jaket, ya, soalnya pelukan pengantin sudah ada yang punya.</div>
   </div>
 
   <!-- GALERI -->
@@ -1311,7 +1313,9 @@
       const jawaban = await fetch(linkSheet, { method: "POST", body: JSON.stringify(data) });
       if ((await jawaban.text()) !== "ok") throw new Error("gagal");
       document.getElementById("isiUcapan").value = "";
-      status.textContent = "Terima kasih, ucapan Anda sudah terkirim!";
+      status.textContent = data.hadir === "Tidak bisa hadir"
+        ? "Yah, sedih. Tapi terima kasih, doanya sudah kami terima!"
+        : "Terima kasih, ucapan Anda sudah terkirim!";
       await muatUcapan();
     } catch (error) {
       status.textContent = "Maaf, belum terkirim. Coba lagi ya.";

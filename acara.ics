@@ -5,13 +5,13 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:aurel-fauzan-20270313@undangan
-DTSTAMP:20261225T000000Z
-DTSTART:20270313T080000Z
+DTSTAMP:20261227T000000Z
+DTSTART:20270313T110000Z
 DTEND:20270313T140000Z
 SUMMARY:Pernikahan Aurel & Fauzan
 LOCATION:Temu Space dan Pakuhaji Highland Eco Resort\, Ngamprah\, Kabupat
  en Bandung Barat\, Jawa Barat 40552
-DESCRIPTION:Akad Nikah pukul 15:00 WIB\nResepsi pukul 18:00 WIB\n\nUndang
+DESCRIPTION:Resepsi pukul 18:00-21:00 WIB\n\nUndang
  an: https://trimaulanafauzan-jpg.github.io/Undangan/
 BEGIN:VALARM
 ACTION:DISPLAY

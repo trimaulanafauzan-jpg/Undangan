@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 35: lagu menyala lagi saat video diputar -->
+<!-- versi 37: kalimat baru dan hashtag -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -308,6 +308,7 @@
   .tanggal { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 12px; }
   .tanggal span { width: 92px; padding: 7px 0; border: solid #e2c79a; border-width: 1px 0; line-height: 1.5; }
   .tanggal b { font-size: 54px; font-weight: 400; line-height: 1; font-variant-numeric: lining-nums; }
+  #sampul .semboyan { font-style: italic; font-size: min(1em, 4.5vw); white-space: nowrap; }
   #keLagu { display: none; margin-top: 10px; color: white; font-weight: 600; text-underline-offset: 4px; }
   body:not(.terkunci) #sampul .isi > * { animation: naik 0.9s both; }
   body:not(.terkunci) #sampul .isi > h1 { animation: naik 0.9s 0.25s both, kilau 7s ease-in-out infinite alternate; }
@@ -553,6 +554,17 @@
   .bingkai-video button svg { width: 76px; height: 76px; filter: drop-shadow(0 4px 10px rgba(40,10,15,.4)); }
   .bingkai-video.main button { opacity: 0; }
 
+  /* DOA, HASHTAG, DAN KALIMAT KECIL */
+  #pembuka .maaf-nama { font-size: 12.5px; font-style: italic; opacity: .85; margin: 0 auto 4px; max-width: 250px; line-height: 1.5; text-wrap: balance; }
+  .doa { max-width: 480px; margin: 0 auto 28px; text-wrap: balance; }
+  .doa p { margin: 0 0 8px; }
+  .doa p:first-child { font-size: 19px; font-style: italic; color: var(--merah); }
+  .doa cite { font-size: 14px; font-style: normal; }
+  .ajakan-ucapan { max-width: 440px; margin: 0 auto 22px; text-wrap: balance; }
+  #penutup .keluarga { margin-top: 30px; font-size: 12px; line-height: 1.9; }
+  #penutup .ajakan-tag { margin: 22px 0 10px; font-size: 15px; }
+  #tag { margin: 0; padding: 10px 26px; background: transparent; border: 1.5px solid #e2c79a; color: #f3dda9; font-size: 19px; }
+
   /* KADO */
   #kado[hidden] { display: none; }
   .kado-isi { max-width: 440px; margin: 0 auto; }
@@ -738,6 +750,7 @@
   <div class="bawah">
     <p>Kepada Yth.</p>
     <p id="tamu">Tamu Undangan</p>
+    <p class="maaf-nama">Mohon maaf jika ada kesalahan penulisan nama atau gelar.</p>
     <button onclick="bukaUndangan()">Buka Undangan</button>
   </div>
 </div>
@@ -752,10 +765,10 @@
   <div id="sampul">
     <div class="latar"><img src="galeri-1-rata.jpg" alt="Foto Aurel dan Fauzan"></div>
     <div class="isi">
-      <p class="kecil">Kami akan menikah</p>
+      <p class="kecil">Hari Bahagia</p>
       <h1>Aurel & Fauzan</h1>
       <div class="tanggal"><span>Sabtu</span><b>13</b><span>Maret 2027</span></div>
-      <p>Pakuhaji, Bandung Barat</p>
+      <p class="semboyan">Dua insan yang tak lelah saling memilih</p>
       <p><a id="keLagu" href="#ajakan">&#9834; Ke lagu kami</a></p>
     </div>
   </div>
@@ -767,7 +780,7 @@
     <svg class="bunga b-kiri" aria-hidden="true"><use href="#rangkai"/></svg>
     <svg class="bunga b-kanan" aria-hidden="true"><use href="#rangkai"/></svg>
     <p class="salam">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
-    <p>Dengan penuh sukacita, kami mengundang Anda untuk hadir di hari bahagia kami.</p>
+    <p>Dengan memohon rahmat dan rida Allah SWT, serta restu keluarga, kami mengundang Anda untuk hadir di hari pernikahan kami.</p>
     <p id="ajakan">Ketuk &#9654;&#xFE0E; untuk memutar lagu kami</p>
     <div id="lagu"></div>
     <img class="foto" src="foto-utama-rata.jpg" alt="Foto Aurel dan Fauzan" loading="lazy">
@@ -783,7 +796,7 @@
   <!-- FOTO BESAR -->
   <div class="foto-besar">
     <img src="galeri-2-rata.jpg" alt="Aurel dan Fauzan" loading="lazy">
-    <p class="kalimat muncul">Kami tidak menunggu sempurna untuk melangkah. Kami memilih melangkah bersama, dan saling menyempurnakan di sepanjang jalan.</p>
+    <p class="kalimat muncul">Kami tidak menunggu sempurna untuk melangkah. Kami melangkah bersama, lalu belajar saling menyempurnakan.</p>
   </div>
 
   <!-- PROFIL MEMPELAI -->
@@ -866,7 +879,7 @@
     <h2>Info untuk Tamu</h2>
     <div class="garis"></div>
     <h3>Dress Code</h3>
-    <p>Kami akan senang jika Anda mengenakan nuansa warna berikut.</p>
+    <p>Mari tampil serasi di hari bahagia kami dengan salah satu warna ini.</p>
     <div class="warna">
       <span><i style="background: #d4c2a8"></i>Champagne</span>
       <span><i style="background: #67301f"></i>Mahogany</span>
@@ -875,9 +888,9 @@
       <span><i style="background: #4a5237"></i>Olive Green</span>
       <span><i style="background: #fbf9f4"></i>Off White</span>
     </div>
-    <div class="info"><b>Parkir</b>Tamu dapat diturunkan di bawah, lalu mobil diparkir di area atas.</div>
-    <div class="info"><b>Alas kaki</b>Jalan menuju lokasi cukup terjal. Sebaiknya hindari sepatu hak runcing.</div>
-    <div class="info"><b>Pakaian hangat</b>Resepsi berlangsung malam hari di dataran tinggi. Ada baiknya membawa jaket atau luaran.</div>
+    <div class="info"><b>Parkir</b>Penumpang bisa turun dulu di area bawah, lalu mobil diparkir di area atas.</div>
+    <div class="info"><b>Alas kaki</b>Jalan ke lokasi cukup terjal. Pilih alas kaki yang nyaman dan hindari hak runcing, ya.</div>
+    <div class="info"><b>Pakaian hangat</b>Malam di dataran tinggi bisa terasa dingin. Jangan lupa bawa jaket atau luaran.</div>
   </div>
 
   <!-- GALERI -->
@@ -911,7 +924,7 @@
   <div class="bagian pita pita-merah muncul" id="kado" hidden>
     <h2>Tanda Kasih</h2>
     <div class="garis"></div>
-    <p>Kehadiran dan doa Anda sudah menjadi hadiah terindah bagi kami. Bagi yang ingin mengirim tanda kasih, dapat melalui:</p>
+    <p>Doa dan kehadiran Anda adalah hadiah terindah bagi kami. Jika ingin berbagi tanda kasih, silakan melalui:</p>
     <div class="kado-isi"></div>
   </div>
 
@@ -919,6 +932,12 @@
     <svg class="bunga b-kanan" aria-hidden="true"><use href="#rangkai"/></svg>
     <h2>Ucapan & Doa</h2>
     <div class="garis"></div>
+    <blockquote class="doa">
+      <p>Barakallahu laka, wa baraka &lsquo;alaika, wa jama&lsquo;a bainakuma fi khair.</p>
+      <p>Semoga Allah memberkahimu, melimpahkan keberkahan atasmu, dan mempersatukan kalian berdua dalam kebaikan.</p>
+      <cite>HR. Abu Dawud dan Tirmidzi</cite>
+    </blockquote>
+    <p class="ajakan-ucapan">Mohon konfirmasi kehadiran Anda, dan titipkan doa terbaik untuk kami di sini.</p>
     <input id="isiNama" maxlength="60" placeholder="Nama Anda" aria-label="Nama Anda">
     <select id="isiHadir" aria-label="Kehadiran" onchange="aturJumlah()">
       <option>Hadir</option>
@@ -944,10 +963,13 @@
     <svg class="daun kiri-bawah" aria-hidden="true"><use href="#daun"/></svg>
     <svg class="daun kanan-bawah" aria-hidden="true"><use href="#daun"/></svg>
     <div class="muncul">
-      <p>Kehadiran dan doa restu Anda sangat berarti bagi kami.</p>
-      <p>Terima kasih.</p>
+      <p>Merupakan kebahagiaan bagi kami jika Anda berkenan hadir dan memberi doa restu.</p>
+      <p>Terima kasih, sampai bertemu di hari bahagia kami.</p>
       <p class="salam">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+      <p class="kecil keluarga">Kami yang berbahagia,<br>beserta keluarga besar</p>
       <h1>Aurel & Fauzan</h1>
+      <p class="ajakan-tag">Bagikan momen Anda bersama kami dengan</p>
+      <button id="tag" onclick="salinTag()">#FAUrever</button>
     </div>
   </div>
 </div>
@@ -1139,6 +1161,14 @@
   }
   ["play", "pause"].forEach(function (n) { videoKami.addEventListener(n, tandaVideo); });
   videoKami.addEventListener("ended", function () { videoKami.load(); tandaVideo(); });
+
+  // Hashtag: ketuk untuk menyalin
+  const teksTag = document.getElementById("tag").textContent;
+  async function salinTag() {
+    const t = document.getElementById("tag");
+    try { await navigator.clipboard.writeText(teksTag); t.textContent = "Sudah disalin"; } catch (e) { return; }
+    setTimeout(function () { t.textContent = teksTag; }, 2000);
+  }
 
   // Kado: tampilkan hanya yang sudah diisi
   function kartuKado(baris, teksTombol, salinan) {

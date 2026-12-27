@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 40: caption galeri -->
+<!-- versi 41: video utuh -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -544,7 +544,7 @@
   .kata-hitung { font-style: italic; margin: 26px auto 0; text-wrap: balance; }
   .kata-video { font-style: italic; margin: 0 auto 24px; text-wrap: balance; }
   .bingkai-video {
-    position: relative; width: min(74vw, 320px); aspect-ratio: 9 / 16; margin: 10px auto 26px;
+    position: relative; box-sizing: content-box; width: min(74vw, 320px, 44vh); aspect-ratio: 9 / 16; margin: 10px auto 26px;
     border: 6px solid var(--krem); border-radius: 24px; overflow: hidden;
     outline: 1.5px solid #e2c79a; outline-offset: 6px;
     box-shadow: 0 14px 28px rgba(40,10,15,.35); background: #5f1c25;
@@ -872,7 +872,7 @@
     <div class="garis"></div>
     <p class="kata-video">Fauzan disuruh kalem. Gagal.</p>
     <div class="bingkai-video">
-      <video id="videoKami" src="video-kami.mp4" poster="video-sampul.jpg" preload="none" muted playsinline></video>
+      <video id="videoKami" src="video-kami-utuh.mp4" poster="video-sampul.jpg" preload="none" muted playsinline></video>
       <button onclick="putarVideo()" aria-label="Putar video">
         <svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="36" fill="#f6f3ea"/><path d="M31 24.500v27a1.500 1.500 0 0 0 2.300 1.300l21-13.500a1.500 1.500 0 0 0 0-2.600l-21-13.500a1.500 1.500 0 0 0-2.300 1.300z" fill="#8e2f3c"/></svg>
       </button>
@@ -1129,6 +1129,8 @@
   }
 
   function gantiMusik() {
+    // Kalau tamu mematikan lagu, video tidak menyalakannya lagi sendiri
+    lagiDimatikan = !laguDiam();
     if (!pemutar) return;
     pemutar.togglePlay();
   }
@@ -1149,18 +1151,26 @@
 
   // Video: gambarnya tanpa suara, diiringi lagu dari kartu Spotify
   const videoKami = document.getElementById("videoKami");
+  let lagiDimatikan = false;
+  let terakhirUlang = 0;
+  function iringiVideo() {
+    if (!pemutar || !pemutarSiap || lagiDimatikan || videoKami.paused || !laguDiam()) return;
+    if (Date.now() - terakhirUlang < 4000) return;
+    terakhirUlang = Date.now();
+    if (!laguJalan) { pemutar.play(); return; }
+    pemutar.togglePlay();
+    setTimeout(function () { if (laguBerhenti && !videoKami.paused && !lagiDimatikan) pemutar.togglePlay(); }, 1200);
+  }
   function putarVideo() {
     if (!videoKami.paused) { videoKami.pause(); return; }
     videoKami.muted = true;
+    lagiDimatikan = false;
     const coba = videoKami.play();
     if (coba) coba.catch(function () {});
-    // Kalau lagunya sudah selesai, putar lagi untuk mengiringi video
-    if (pemutar && pemutarSiap && laguDiam()) {
-      if (!laguJalan) { pemutar.play(); return; }
-      pemutar.togglePlay();
-      setTimeout(function () { if (laguBerhenti && !videoKami.paused) pemutar.togglePlay(); }, 1200);
-    }
+    iringiVideo();
   }
+  // Cuplikan lagu lebih pendek dari video, jadi diulang selama video berjalan
+  setInterval(iringiVideo, 500);
   function tandaVideo() {
     const jalan = !videoKami.paused && !videoKami.ended;
     videoKami.parentElement.classList.toggle("main", jalan);

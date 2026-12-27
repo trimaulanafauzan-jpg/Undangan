@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 44: satu jadwal, resepsi saja -->
+<!-- versi 47: akad dan kalimat penutup -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -844,6 +844,12 @@
     <div class="garis"></div>
     <div class="acara">
       <div class="kartu-acara">
+        <svg class="ikon" viewBox="0 0 48 36" aria-hidden="true"><circle cx="18" cy="22" r="11"/><circle cx="30" cy="22" r="11"/><path d="M14 8l4-5 4 5-4 4z"/></svg>
+        <h3>Akad</h3>
+        <p>Sabtu, 13 Maret 2027</p>
+        <p class="jam">15:00 WIB</p>
+      </div>
+      <div class="kartu-acara">
         <svg class="ikon" viewBox="0 0 48 36" aria-hidden="true"><path d="M6 29h36M9 29a15 15 0 0 1 30 0M24 14v-3"/><circle cx="24" cy="8.500" r="2.500"/><path d="M15 26a9 9 0 0 1 6-7"/></svg>
         <h3>Resepsi</h3>
         <p>Sabtu, 13 Maret 2027</p>
@@ -854,7 +860,7 @@
     <p>Temu Space dan<br>Pakuhaji Highland Eco Resort<br>Ngamprah, Kabupaten Bandung Barat<br>Jawa Barat 40552</p>
     <a class="tombol" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Pakuhaji+Highland+Eco+Resort+Ngamprah">Buka Google Maps</a>
     <br>
-    <a class="tombol garis-tepi" id="kalender" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pernikahan%20Aurel%20%26%20Fauzan&amp;dates=20270313T110000Z/20270313T140000Z&amp;ctz=Asia/Jakarta&amp;details=Resepsi%20pukul%2018%3A00-21%3A00%20WIB%0A%0AUndangan%3A%20https%3A//trimaulanafauzan-jpg.github.io/Undangan/&amp;location=Temu%20Space%20dan%20Pakuhaji%20Highland%20Eco%20Resort%2C%20Ngamprah%2C%20Kabupaten%20Bandung%20Barat%2C%20Jawa%20Barat%2040552">Simpan ke Kalender</a>
+    <a class="tombol garis-tepi" id="kalender" target="_blank" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pernikahan%20Aurel%20%26%20Fauzan&amp;dates=20270313T080000Z/20270313T140000Z&amp;ctz=Asia/Jakarta&amp;details=Akad%20pukul%2015%3A00%20WIB%0AResepsi%20pukul%2018%3A00-21%3A00%20WIB%0A%0AUndangan%3A%20https%3A//trimaulanafauzan-jpg.github.io/Undangan/&amp;location=Temu%20Space%20dan%20Pakuhaji%20Highland%20Eco%20Resort%2C%20Ngamprah%2C%20Kabupaten%20Bandung%20Barat%2C%20Jawa%20Barat%2040552">Simpan ke Kalender</a>
   </div>
 
   <!-- CERITA -->
@@ -965,7 +971,7 @@
   <div class="bagian pita pita-merah muncul" id="kado" hidden>
     <h2>Tanda Kasih</h2>
     <div class="garis"></div>
-    <p>Doa dan kehadiran Anda adalah hadiah terindah bagi kami. Jika ingin berbagi tanda kasih, silakan melalui:</p>
+    <p>Tidak wajib, sungguh. Namun jika Anda ingin berbagi tanda kasih, silakan melalui:</p>
     <div class="kado-isi"></div>
   </div>
 
@@ -977,7 +983,7 @@
     <svg class="daun kanan-bawah" aria-hidden="true"><use href="#daun"/></svg>
     <div class="muncul">
       <p>Merupakan kebahagiaan bagi kami jika Anda berkenan hadir dan memberi doa restu.</p>
-      <p>Terima kasih, sampai bertemu di Pakuhaji.</p>
+      <p>Terima kasih, sampai jumpa di pelaminan.</p>
       <p class="salam">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
       <p class="kecil keluarga">Kami yang berbahagia,<br>beserta keluarga besar</p>
       <h1>Aurel & Fauzan</h1>
@@ -1258,8 +1264,8 @@
   }, { threshold: 0.1 });
   document.querySelectorAll(".muncul").forEach(el => pengamat.observe(el));
 
-  // Hitung mundur ke waktu resepsi
-  const acara = new Date("2027-03-13T18:00:00+07:00");
+  // Hitung mundur ke waktu akad
+  const acara = new Date("2027-03-13T15:00:00+07:00");
 
   function hitungMundur() {
     const sisa = Math.floor((acara - new Date()) / 1000);

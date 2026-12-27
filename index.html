@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 39: kalimat kocak -->
+<!-- versi 40: caption galeri -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -484,6 +484,8 @@
   }
   .galeri button.aktif { opacity: 1; transform: none; }
   .galeri img { width: 100%; aspect-ratio: 5 / 7; object-fit: cover; }
+  #kataFoto { min-height: 28px; margin: 0 auto 14px; font-style: italic; color: var(--merah); text-wrap: balance; }
+  @media (max-width: 389px) { #kataFoto { min-height: 56px; } }
   .geser { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 14px; }
   .geser button {
     width: 44px; height: 44px; margin: 0; padding: 0 0 3px;
@@ -539,6 +541,7 @@
   .info b { display: block; color: var(--merah); }
 
   /* VIDEO */
+  .kata-hitung { font-style: italic; margin: 26px auto 0; text-wrap: balance; }
   .kata-video { font-style: italic; margin: 0 auto 24px; text-wrap: balance; }
   .bingkai-video {
     position: relative; width: min(74vw, 320px); aspect-ratio: 9 / 16; margin: 10px auto 26px;
@@ -825,6 +828,7 @@
     <h2>Menuju Hari Bahagia</h2>
     <div class="garis"></div>
     <div id="hitung"></div>
+    <p class="kata-hitung">Masih cukup waktu buat hafalan ijab kabul.</p>
   </div>
 
   <div class="bagian pita pita-hijau muncul">
@@ -866,7 +870,7 @@
   <div class="bagian pita pita-merah muncul" id="film">
     <h2>Momen Kami</h2>
     <div class="garis"></div>
-    <p class="kata-video">Aslinya memang begini, bukan arahan fotografer.</p>
+    <p class="kata-video">Fauzan disuruh kalem. Gagal.</p>
     <div class="bingkai-video">
       <video id="videoKami" src="video-kami.mp4" poster="video-sampul.jpg" preload="none" muted playsinline></video>
       <button onclick="putarVideo()" aria-label="Putar video">
@@ -901,15 +905,16 @@
     <h2>Galeri Kami</h2>
     <div class="garis"></div>
     <div class="galeri">
-      <button onclick="bukaFoto('galeri-5-rata.jpg')" aria-label="Perbesar foto 1"><img src="galeri-5-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 1" loading="lazy"></button>
+      <button onclick="bukaFoto('galeri-5-rata.jpg')" data-kata="Romantis itu ada, malunya juga ada." aria-label="Perbesar foto 1"><img src="galeri-5-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 1" loading="lazy"></button>
       <button onclick="bukaFoto('galeri-7-rata.jpg')" aria-label="Perbesar foto 2"><img src="galeri-7-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 2" loading="lazy"></button>
       <button onclick="bukaFoto('galeri-10-rata.jpg')" aria-label="Perbesar foto 3"><img src="galeri-10-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 3" loading="lazy"></button>
       <button onclick="bukaFoto('galeri-6-rata.jpg')" aria-label="Perbesar foto 4"><img src="galeri-6-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 4" loading="lazy"></button>
-      <button onclick="bukaFoto('galeri-8-rata.jpg')" aria-label="Perbesar foto 5"><img src="galeri-8-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 5" loading="lazy"></button>
+      <button onclick="bukaFoto('galeri-8-rata.jpg')" data-kata="Rebutan bunga. Pemenangnya sudah ketebak." aria-label="Perbesar foto 5"><img src="galeri-8-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 5" loading="lazy"></button>
       <button onclick="bukaFoto('galeri-9-rata.jpg')" aria-label="Perbesar foto 6"><img src="galeri-9-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 6" loading="lazy"></button>
-      <button onclick="bukaFoto('galeri-3-rata.jpg')" aria-label="Perbesar foto 7"><img src="galeri-3-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 7" loading="lazy"></button>
+      <button onclick="bukaFoto('galeri-3-rata.jpg')" data-kata="Latihan jadi kepala rumah tangga." aria-label="Perbesar foto 7"><img src="galeri-3-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 7" loading="lazy"></button>
       <button onclick="bukaFoto('galeri-4-rata.jpg')" aria-label="Perbesar foto 8"><img src="galeri-4-rata.jpg" alt="Foto prewedding Aurel dan Fauzan 8" loading="lazy"></button>
     </div>
+    <p id="kataFoto"></p>
     <div class="geser">
       <button onclick="geserFoto(-1)" aria-label="Foto sebelumnya">&lsaquo;</button>
       <span id="nomorFoto">1 / 8</span>
@@ -1215,6 +1220,7 @@
     const lebar = fotoGaleri[1].offsetLeft - fotoGaleri[0].offsetLeft;
     fotoAktif = Math.min(fotoGaleri.length - 1, Math.max(0, Math.round(galeri.scrollLeft / lebar)));
     fotoGaleri.forEach((f, i) => f.classList.toggle("aktif", i === fotoAktif));
+    document.getElementById("kataFoto").textContent = fotoGaleri[fotoAktif].dataset.kata || "";
     document.getElementById("nomorFoto").textContent = (fotoAktif + 1) + " / " + fotoGaleri.length;
   }
   function geserFoto(arah) {

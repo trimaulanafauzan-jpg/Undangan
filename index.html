@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- versi 49: caption semua foto galeri -->
+<!-- versi 50: lagu mengulang terus -->
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -1058,6 +1058,7 @@
   let laguJalan = false;
   let laguBerhenti = true;
   let kabarLagu = 0, kabarRutin = 0, laguSelesai = Infinity;
+  let terakhirUlang = 0, gagalUlang = 0, jedaTamu = false;
 
   // Spotify tidak memberi kabar saat cuplikan lagu habis, jadi dicek dari
   // waktu selesainya dan dari kabar rutin yang tiba-tiba berhenti
@@ -1097,6 +1098,10 @@
         if (!berhenti && jeda > 100 && jeda < 2000) kabarRutin++;
         kabarLagu = kini;
         laguSelesai = e.data.duration > 0 ? kini + e.data.duration - (e.data.position || 0) : Infinity;
+        // Jeda yang ditekan tamu dihormati; jeda karena lagu habis boleh diulang
+        const diUjung = e.data.duration > 0 && (e.data.position || 0) >= e.data.duration - 1000;
+        if (berhenti) jedaTamu = !diUjung && kini - terakhirUlang > 3000;
+        else { jedaTamu = false; if (kini - terakhirUlang > 2000) gagalUlang = 0; }
         laguBerhenti = berhenti;
         if (!berhenti) {
           laguJalan = true;
@@ -1143,6 +1148,7 @@
   function gantiMusik() {
     // Kalau tamu mematikan lagu, video tidak menyalakannya lagi sendiri
     lagiDimatikan = !laguDiam();
+    gagalUlang = 0;
     if (!pemutar) return;
     pemutar.togglePlay();
   }
@@ -1164,25 +1170,29 @@
   // Video: gambarnya tanpa suara, diiringi lagu dari kartu Spotify
   const videoKami = document.getElementById("videoKami");
   let lagiDimatikan = false;
-  let terakhirUlang = 0;
-  function iringiVideo() {
-    if (!pemutar || !pemutarSiap || lagiDimatikan || videoKami.paused || !laguDiam()) return;
+  function ulangLagu() {
+    if (!pemutar || !pemutarSiap || !sudahDibuka || lagiDimatikan || document.hidden || !laguDiam()) return;
+    const adaVideo = !videoKami.paused;
+    if (!laguJalan) { if (adaVideo && Date.now() - terakhirUlang > 4000) { terakhirUlang = Date.now(); pemutar.play(); } return; }
+    if (jedaTamu && !adaVideo) return;
+    if (gagalUlang >= 4 && !adaVideo) return;
     if (Date.now() - terakhirUlang < 4000) return;
     terakhirUlang = Date.now();
-    if (!laguJalan) { pemutar.play(); return; }
+    gagalUlang++;
     pemutar.togglePlay();
-    setTimeout(function () { if (laguBerhenti && !videoKami.paused && !lagiDimatikan) pemutar.togglePlay(); }, 1200);
+    setTimeout(function () { if (laguBerhenti && !lagiDimatikan) pemutar.togglePlay(); }, 1200);
   }
   function putarVideo() {
     if (!videoKami.paused) { videoKami.pause(); return; }
     videoKami.muted = true;
     lagiDimatikan = false;
+    gagalUlang = 0;
     const coba = videoKami.play();
     if (coba) coba.catch(function () {});
-    iringiVideo();
+    ulangLagu();
   }
-  // Cuplikan lagu lebih pendek dari video, jadi diulang selama video berjalan
-  setInterval(iringiVideo, 500);
+  // Kalau lagunya habis, diputar lagi dari awal sampai tamu mematikannya
+  setInterval(ulangLagu, 500);
   function tandaVideo() {
     const jalan = !videoKami.paused && !videoKami.ended;
     videoKami.parentElement.classList.toggle("main", jalan);
